@@ -1,29 +1,29 @@
 # EDA Insights (Python)
 
-1. Total income Rs 919,697; net expense Rs 573,642; net savings Rs 346,055 (savings rate 37.6%).
-2. Rent is the largest category (31.4% of spend); top discretionary category is Food & Dining (Rs 74,678).
-3. Highest-spend month: December (Rs 58,333); lowest: September (Rs 39,189).
-4. Best savings rate: September (47.3%); worst: June (30.8%).
-5. 44 of 144 category-months breached budget; most often: Food & Dining (7x), Groceries (7x), Personal Care (5x).
-6. Weekend days see 0.90x the discretionary spend of weekdays (average per day).
-7. Most-used payment method by value: UPI (33.8%).
-8. Refunds returned Rs 31,018 (22 refunds), mostly in Shopping.
-9. Uncategorised spend is Rs 25,186 (4.4%) - small local vendors and person-to-person UPI.
-10. Largest single discretionary expense: Rs 5,524 at IRCTC on 25-Aug (Travel).
+1. Total income Rs 892,957; net expense Rs 541,768; net savings Rs 351,189 (savings rate 39.3%).
+2. Rent is the largest category (33.2% of spend); top discretionary category is Food & Dining (Rs 72,623).
+3. Highest-spend month: January (Rs 52,857); lowest: April (Rs 37,129).
+4. Best savings rate: April (49.8%); worst: January (22.3%).
+5. 34 of 144 category-months breached budget; most often: Personal Care (8x), Food & Dining (5x), Entertainment (4x).
+6. Weekend days see 0.83x the discretionary spend of weekdays (average per day).
+7. Most-used payment method by value: UPI (34.4%).
+8. Refunds returned Rs 37,468 (23 refunds), mostly in Shopping.
+9. Uncategorised spend is Rs 27,807 (5.1%) - small local vendors and person-to-person UPI.
+10. Largest single discretionary expense: Rs 5,908 at IRCTC on 16-May (Travel).
 
 ## Monthly summary
 
 | txn_month   |   income |   net_expense |   savings |   savings_rate_pct |   mom_expense_change_pct |
 |:------------|---------:|--------------:|----------:|-------------------:|-------------------------:|
-| 2025-01     |  68000   |       45499.4 |   22500.6 |              33.09 |                   nan    |
-| 2025-02     |  68000   |       42015.6 |   25984.4 |              38.21 |                    -7.66 |
-| 2025-03     |  76490.4 |       43592.6 |   32897.8 |              43.01 |                     3.75 |
-| 2025-04     |  74000   |       45496.8 |   28503.2 |              38.52 |                     4.37 |
-| 2025-05     |  74000   |       46437.5 |   27562.5 |              37.25 |                     2.07 |
-| 2025-06     |  79458   |       54982.4 |   24475.6 |              30.8  |                    18.4  |
-| 2025-07     |  74000   |       48407.7 |   25592.3 |              34.58 |                   -11.96 |
-| 2025-08     |  74000   |       44728.6 |   29271.4 |              39.56 |                    -7.6  |
-| 2025-09     |  74383.5 |       39188.8 |   35194.7 |              47.32 |                   -12.39 |
-| 2025-10     |  87000   |       57468.5 |   29531.5 |              33.94 |                    46.65 |
-| 2025-11     |  86000   |       47490.9 |   38509.1 |              44.78 |                   -17.36 |
-| 2025-12     |  84365.5 |       58333.3 |   26032.2 |              30.86 |                    22.83 |
+| 2025-01     |  68000   |       52856.9 |   15143.1 |              22.27 |                   nan    |
+| 2025-02     |  68000   |       37484.3 |   30515.7 |              44.88 |                   -29.08 |
+| 2025-03     |  68559.1 |       42309.8 |   26249.4 |              38.29 |                    12.87 |
+| 2025-04     |  74000   |       37128.8 |   36871.2 |              49.83 |                   -12.25 |
+| 2025-05     |  74000   |       42751.3 |   31248.7 |              42.23 |                    15.14 |
+| 2025-06     |  80357.9 |       47109.9 |   33248   |              41.37 |                    10.2  |
+| 2025-07     |  79000   |       43879.5 |   35120.5 |              44.46 |                    -6.86 |
+| 2025-08     |  74000   |       49653.5 |   24346.5 |              32.9  |                    13.16 |
+| 2025-09     |  74575.8 |       45302.3 |   29273.5 |              39.25 |                    -8.76 |
+| 2025-10     |  74000   |       51173.4 |   22826.5 |              30.85 |                    12.96 |
+| 2025-11     |  74000   |       39841.7 |   34158.3 |              46.16 |                   -22.14 |
+| 2025-12     |  84464.5 |       52277.1 |   32187.4 |              38.11 |                    31.21 |

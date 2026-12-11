@@ -31,7 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent          # project root folder
 RAW = ROOT / "data" / "raw"
 REF = ROOT / "data" / "reference"
 YEAR = 2025
-rng = np.random.default_rng(42)                        # fixed seed -> same data every run
+SEED = int(__import__("os").environ.get("DATA_SEED", 314))  # fixed seed -> same data every run
+rng = np.random.default_rng(SEED)
 
 # --------------------------------------------------------------------------------------
 # 1. Master data
@@ -104,8 +105,8 @@ SEASON = {"Shopping": {10: 2.0, 11: 1.8, 12: 1.2},
 UNKNOWN_MERCHANTS = ["Sharma General Store", "Ramesh Kumar", "UPI-9810452231@ybl", "Gupta Traders",
                      "Local Vendor", "UPI-7042118890@paytm", "Shiv Shakti Enterprises"]
 
-FIXED_BUDGET = {"Food & Dining": 6000, "Groceries": 5000, "Rent": 15000, "Utilities": 3500,
-                "Transport": 3000, "Shopping": 5000, "Entertainment": 1500, "Health": 1500,
+FIXED_BUDGET = {"Food & Dining": 7000, "Groceries": 5500, "Rent": 15000, "Utilities": 3500,
+                "Transport": 3500, "Shopping": 6000, "Entertainment": 1500, "Health": 1500,
                 "Education": 2000, "Subscriptions": 1000, "Travel": 4000, "Personal Care": 1200}
 
 # --------------------------------------------------------------------------------------
@@ -212,10 +213,10 @@ for m in range(1, 13):
 
     # ---- Transfers between own accounts (NOT income, NOT expense) ----
     add_transfer(datetime(YEAR, m, 2, 9, 0, 0), "HDFC Savings", "SBI Savings", 10000, "Monthly savings transfer")
-    add_transfer(rand_time(date(YEAR, m, int(rng.integers(1, 11)))), "HDFC Savings", "Paytm Wallet", 2000,
+    add_transfer(rand_time(date(YEAR, m, int(rng.integers(1, 11)))), "HDFC Savings", "Paytm Wallet", 1500,
                  "Wallet top-up", "UPI")
-    for d in (int(rng.integers(1, 14)), int(rng.integers(15, 28))):
-        add_transfer(rand_time(date(YEAR, m, d), 9, 21), "HDFC Savings", "Cash", 3000, "ATM cash withdrawal", "Debit Card")
+    add_transfer(rand_time(date(YEAR, m, int(rng.integers(1, 28))), 9, 21), "HDFC Savings", "Cash", 2000,
+                 "ATM cash withdrawal", "Debit Card")
 
 # ---- Refunds: some purchases are cancelled / returned (same category, same account) ----
 purchases = [r for r in records if r["txn_type"] == "EXPENSE"]

@@ -1,0 +1,136 @@
+txn_month,category_name,net_spend
+2025-01,Food & Dining,7965.93
+2025-01,Groceries,4605.34
+2025-01,Personal Care,1570.5
+2025-01,Rent,15000.0
+2025-01,Shopping,876.2
+2025-01,Subscriptions,897.0
+2025-01,Transport,3328.3
+2025-01,Travel,5464.59
+2025-01,Uncategorised,2985.68
+2025-01,Utilities,2805.89
+2025-02,Education,4746.25
+2025-02,Entertainment,1056.85
+2025-02,Food & Dining,4265.88
+2025-02,Groceries,3104.56
+2025-02,Health,794.63
+2025-02,Rent,15000.0
+2025-02,Shopping,4484.9
+2025-02,Subscriptions,897.0
+2025-02,Transport,2465.65
+2025-02,Uncategorised,2233.15
+2025-02,Utilities,2966.69
+2025-03,Entertainment,425.07
+2025-03,Food & Dining,3865.72
+2025-03,Groceries,7629.7
+2025-03,Health,1151.18
+2025-03,Personal Care,1040.71
+2025-03,Rent,15000.0
+2025-03,Shopping,3354.94
+2025-03,Subscriptions,897.0
+2025-03,Transport,2826.72
+2025-03,Uncategorised,4386.2
+2025-03,Utilities,3015.37
+2025-04,Education,1372.98
+2025-04,Entertainment,472.37
+2025-04,Food & Dining,3816.73
+2025-04,Groceries,5301.03
+2025-04,Health,4343.54
+2025-04,Personal Care,2380.3
+2025-04,Rent,15000.0
+2025-04,Shopping,6435.31
+2025-04,Subscriptions,897.0
+2025-04,Transport,1578.2
+2025-04,Uncategorised,1286.17
+2025-04,Utilities,2613.16
+2025-05,Entertainment,1388.81
+2025-05,Food & Dining,9959.17
+2025-05,Groceries,4259.63
+2025-05,Health,2261.59
+2025-05,Rent,15000.0
+2025-05,Shopping,2146.92
+2025-05,Subscriptions,897.0
+2025-05,Transport,4850.31
+2025-05,Travel,0.0
+2025-05,Uncategorised,1889.07
+2025-05,Utilities,3784.96
+2025-06,Entertainment,2698.83
+2025-06,Food & Dining,6516.73
+2025-06,Groceries,4002.44
+2025-06,Health,3210.6
+2025-06,Personal Care,1068.32
+2025-06,Rent,15000.0
+2025-06,Shopping,5906.32
+2025-06,Subscriptions,897.0
+2025-06,Transport,1538.44
+2025-06,Travel,8178.61
+2025-06,Uncategorised,1590.93
+2025-06,Utilities,4374.23
+2025-07,Entertainment,1429.97
+2025-07,Food & Dining,6888.8
+2025-07,Groceries,5551.97
+2025-07,Personal Care,1197.96
+2025-07,Rent,15000.0
+2025-07,Shopping,9050.65
+2025-07,Subscriptions,897.0
+2025-07,Transport,3326.81
+2025-07,Travel,-1571.34
+2025-07,Uncategorised,2935.74
+2025-07,Utilities,3700.18
+2025-08,Education,1235.44
+2025-08,Entertainment,611.7
+2025-08,Food & Dining,4568.5
+2025-08,Groceries,6500.8
+2025-08,Personal Care,568.68
+2025-08,Rent,15000.0
+2025-08,Shopping,2560.36
+2025-08,Subscriptions,897.0
+2025-08,Transport,2703.28
+2025-08,Travel,5523.6
+2025-08,Uncategorised,777.35
+2025-08,Utilities,3781.87
+2025-09,Food & Dining,6093.39
+2025-09,Groceries,5225.25
+2025-09,Health,1012.29
+2025-09,Personal Care,2682.41
+2025-09,Rent,15000.0
+2025-09,Shopping,2369.04
+2025-09,Subscriptions,897.0
+2025-09,Transport,3036.53
+2025-09,Uncategorised,571.83
+2025-09,Utilities,2301.08
+2025-10,Education,3202.19
+2025-10,Entertainment,5393.95
+2025-10,Food & Dining,8148.49
+2025-10,Groceries,12851.62
+2025-10,Rent,15000.0
+2025-10,Shopping,2082.43
+2025-10,Subscriptions,897.0
+2025-10,Transport,2984.05
+2025-10,Travel,2784.05
+2025-10,Uncategorised,1474.35
+2025-10,Utilities,2650.4
+2025-11,Entertainment,1370.64
+2025-11,Food & Dining,3986.01
+2025-11,Groceries,5482.0
+2025-11,Health,2293.33
+2025-11,Personal Care,2723.59
+2025-11,Rent,15000.0
+2025-11,Shopping,8314.88
+2025-11,Subscriptions,897.0
+2025-11,Transport,2565.71
+2025-11,Uncategorised,2203.11
+2025-11,Utilities,2654.68
+2025-12,Education,2455.35
+2025-12,Entertainment,2982.44
+2025-12,Food & Dining,8602.7
+2025-12,Groceries,4382.22
+2025-12,Health,1411.5
+2025-12,Personal Care,3078.47
+2025-12,Rent,15000.0
+2025-12,Shopping,9334.08
+2025-12,Subscriptions,897.0
+2025-12,Transport,1630.9
+2025-12,Travel,3317.03
+2025-12,Uncategorised,2852.48
+2025-12,Utilities,2389.17

@@ -1,0 +1,54 @@
+priority,keyword,category,applies_to
+10,swiggy,Food & Dining,EXPENSE
+10,zomato,Food & Dining,EXPENSE
+10,starbucks,Food & Dining,EXPENSE
+10,haldiram,Food & Dining,EXPENSE
+10,domino,Food & Dining,EXPENSE
+10,chai point,Food & Dining,EXPENSE
+10,mcdonald,Food & Dining,EXPENSE
+20,bigbasket,Groceries,EXPENSE
+20,blinkit,Groceries,EXPENSE
+20,dmart,Groceries,EXPENSE
+20,zepto,Groceries,EXPENSE
+20,reliance fresh,Groceries,EXPENSE
+30,house rent,Rent,EXPENSE
+40,uppcl,Utilities,EXPENSE
+40,electricity,Utilities,EXPENSE
+40,airtel,Utilities,EXPENSE
+40,broadband,Utilities,EXPENSE
+40,jio,Utilities,EXPENSE
+40,recharge,Utilities,EXPENSE
+50,uber,Transport,EXPENSE
+50,ola,Transport,EXPENSE
+50,rapido,Transport,EXPENSE
+50,metro,Transport,EXPENSE
+50,indian oil,Transport,EXPENSE
+60,amazon,Shopping,EXPENSE
+60,flipkart,Shopping,EXPENSE
+60,myntra,Shopping,EXPENSE
+60,ajio,Shopping,EXPENSE
+60,decathlon,Shopping,EXPENSE
+60,croma,Shopping,EXPENSE
+70,bookmyshow,Entertainment,EXPENSE
+70,pvr,Entertainment,EXPENSE
+70,smaaash,Entertainment,EXPENSE
+80,apollo pharmacy,Health,EXPENSE
+80,1mg,Health,EXPENSE
+80,practo,Health,EXPENSE
+90,udemy,Education,EXPENSE
+90,coursera,Education,EXPENSE
+90,unacademy,Education,EXPENSE
+100,netflix,Subscriptions,EXPENSE
+100,spotify,Subscriptions,EXPENSE
+100,youtube premium,Subscriptions,EXPENSE
+110,irctc,Travel,EXPENSE
+110,makemytrip,Travel,EXPENSE
+110,indigo,Travel,EXPENSE
+110,redbus,Travel,EXPENSE
+120,urban company,Personal Care,EXPENSE
+120,lakme,Personal Care,EXPENSE
+120,nykaa,Personal Care,EXPENSE
+10,salary,Salary,INCOME
+20,upwork,Freelance,INCOME
+20,freelance,Freelance,INCOME
+30,interest,Interest,INCOME

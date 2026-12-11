@@ -122,7 +122,8 @@ LEFT   JOIN (fact_transaction f
              JOIN dim_category c ON c.category_id = f.category_id
                                 AND c.category_name NOT IN ('Rent', 'Utilities', 'Subscriptions'))
        ON f.date_key = d.date_key AND f.txn_type IN ('EXPENSE', 'REFUND')
-GROUP  BY d.is_weekend;
+GROUP  BY d.is_weekend
+ORDER  BY d.is_weekend;
 
 PROMPT
 PROMPT ===== Q11. Payment method mix for expenses  [GROUP BY, RATIO_TO_REPORT] =====
@@ -156,7 +157,7 @@ AND    c.category_name NOT IN ('Rent')
 AND    f.amount > 2 * (SELECT AVG(f2.amount) FROM fact_transaction f2
                        WHERE f2.category_id = f.category_id AND f2.txn_type = 'EXPENSE')
 ORDER  BY f.amount / (SELECT AVG(f2.amount) FROM fact_transaction f2
-                      WHERE f2.category_id = f.category_id AND f2.txn_type = 'EXPENSE') DESC
+                      WHERE f2.category_id = f.category_id AND f2.txn_type = 'EXPENSE') DESC, f.txn_id
 FETCH FIRST 10 ROWS ONLY;
 
 PROMPT

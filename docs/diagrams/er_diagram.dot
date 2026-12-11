@@ -1,0 +1,70 @@
+// ER / star-schema diagram - Personal Expense Tracker (Oracle). Render: dot -Tpng er_diagram.dot -o er_diagram.png
+digraph ER {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.5, ranksep=1.1,
+         label="Star schema - FACT_TRANSACTION in the centre, dimensions around it (PK = primary key, FK = foreign key)", labelloc=t, fontsize=16];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [color="#666666", arrowhead=crow, arrowtail=tee, dir=both, penwidth=1.3];
+
+  dim_date [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#257de0"><font color="white"><b>DIM_DATE</b> (365 rows)</font></td></tr>
+    <tr><td align="left"><b>PK date_key</b> NUMBER(8) YYYYMMDD</td></tr>
+    <tr><td align="left">full_date, day_name, day_of_week_num</td></tr>
+    <tr><td align="left">is_weekend, iso_week_num, week_start_date</td></tr>
+    <tr><td align="left">month_num, month_name, year_month</td></tr>
+    <tr><td align="left">month_start_date, quarter_num, year_num</td></tr>
+    <tr><td align="left">is_month_end (Y/N)</td></tr></table>>];
+
+  dim_account [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#257de0"><font color="white"><b>DIM_ACCOUNT</b> (5 rows)</font></td></tr>
+    <tr><td align="left"><b>PK account_id</b> IDENTITY</td></tr>
+    <tr><td align="left">account_name UNIQUE, bank_name</td></tr>
+    <tr><td align="left">account_type CHECK (SAVINGS, CREDIT_CARD, WALLET, CASH)</td></tr>
+    <tr><td align="left">opening_balance, is_active</td></tr></table>>];
+
+  dim_category [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#257de0"><font color="white"><b>DIM_CATEGORY</b> (18 rows)</font></td></tr>
+    <tr><td align="left"><b>PK category_id</b> IDENTITY</td></tr>
+    <tr><td align="left">category_name UNIQUE</td></tr>
+    <tr><td align="left">category_type CHECK (INCOME, EXPENSE, TRANSFER)</td></tr>
+    <tr><td align="left">is_budgetable (Y/N)</td></tr></table>>];
+
+  dim_pm [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#257de0"><font color="white"><b>DIM_PAYMENT_METHOD</b> (7 rows)</font></td></tr>
+    <tr><td align="left"><b>PK payment_method_id</b> IDENTITY</td></tr>
+    <tr><td align="left">method_name UNIQUE</td></tr></table>>];
+
+  fact [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#f47230"><font color="white"><b>FACT_TRANSACTION</b> (815 rows)</font></td></tr>
+    <tr><td align="left"><b>PK txn_id</b> VARCHAR2(12)</td></tr>
+    <tr><td align="left">txn_datetime DATE (date + time)</td></tr>
+    <tr><td align="left">FK date_key, FK account_id</td></tr>
+    <tr><td align="left">FK category_id, FK payment_method_id</td></tr>
+    <tr><td align="left">txn_type CHECK (INCOME, EXPENSE, REFUND, TRANSFER)</td></tr>
+    <tr><td align="left">dr_cr CHECK (DR, CR), amount CHECK (&gt; 0)</td></tr>
+    <tr><td align="left">merchant, description, category_source</td></tr>
+    <tr><td align="left">FK original_txn_id (refund -&gt; purchase)</td></tr>
+    <tr><td align="left">transfer_ref, sign_corrected</td></tr>
+    <tr><td align="left"><i>virtual: net_spend_amount, balance_effect</i></td></tr></table>>];
+
+  budget [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#00b894"><font color="white"><b>BUDGET</b> (144 rows)</font></td></tr>
+    <tr><td align="left"><b>PK budget_id</b> IDENTITY</td></tr>
+    <tr><td align="left">FK category_id</td></tr>
+    <tr><td align="left">budget_month (1st of month)</td></tr>
+    <tr><td align="left">budget_amount CHECK (&gt; 0)</td></tr>
+    <tr><td align="left">UNIQUE (category_id, budget_month)</td></tr></table>>];
+
+  alert [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#00b894"><font color="white"><b>BUDGET_ALERT</b> (PL/SQL)</font></td></tr>
+    <tr><td align="left"><b>PK alert_id</b> IDENTITY</td></tr>
+    <tr><td align="left">FK budget_id UNIQUE</td></tr>
+    <tr><td align="left">actual_net_spend, utilisation_pct</td></tr>
+    <tr><td align="left">alert_level CHECK (WARNING, BREACH)</td></tr>
+    <tr><td align="left">alert_message, alert_ts</td></tr></table>>];
+
+  dim_date -> fact; dim_account -> fact; dim_category -> fact; dim_pm -> fact;
+  fact -> fact [label=" refund of", fontsize=9, fontcolor="#666666"];
+  dim_category -> budget; budget -> alert [arrowhead=odot];
+  {rank=same; dim_date; dim_category}
+  {rank=same; budget; alert}
+}

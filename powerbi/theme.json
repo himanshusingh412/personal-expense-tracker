@@ -1,0 +1,18 @@
+{
+  "name": "Expense Tracker - colour-blind safe",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647", "#9c9c9c"],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257de0",
+  "good": "#257de0",
+  "neutral": "#c8c8c8",
+  "bad": "#f47230",
+  "maximum": "#f47230",
+  "center": "#eeeeee",
+  "minimum": "#257de0",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#191919"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#666666"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#191919"}
+  }
+}

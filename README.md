@@ -2,6 +2,8 @@
 
 **Project 9 - Banking and Finance** | B.Tech CSE (2nd year), ABES Engineering College | Himanshu
 
+Repository: https://github.com/himanshusingh412/personal-expense-tracker
+
 An end-to-end analytics project that cleans a year of personal transactions in **Python**, stores them
 in an **Oracle** star schema, flags budget breaches automatically with **Oracle PL/SQL**, and prepares
 an interactive **Power BI** dashboard. Every number is checked: Python, Oracle and the source agree

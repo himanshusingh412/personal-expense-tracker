@@ -19,7 +19,7 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 | 7 | Data-quality report | Done | `reports/data_quality_report.md`, `reports/data_quality_log.csv` |
 | 8 | Business insights summary | Done | `reports/eda_insights.md`, report section 6 |
 | 9 | Professional README | Done | `README.md` (add the demo link and dashboard screenshot when available) |
-| 10 | GitHub repository | **Pending** | Local Git history complete; push to GitHub |
+| 10 | GitHub repository | Done | https://github.com/himanshusingh412/personal-expense-tracker (public, branch main) |
 | 11 | Project demonstration video | **Pending** | Script ready: `docs/07_Demo_Script.md` |
 
 ## B. Acceptance criteria
@@ -73,6 +73,6 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 1. Build `powerbi/Expense_Dashboard.pbix` (Windows) using `docs/04_PowerBI_Guide.md`; check the cards
    against the expected-values table; save screenshots to `powerbi/screenshots/`.
 2. Add one dashboard screenshot to the README and to the report (section 5).
-3. Push the repository to GitHub and add its link to the report and synopsis if required.
+3. Done - repository pushed to https://github.com/himanshusingh412/personal-expense-tracker
 4. Record the demo video (`docs/07_Demo_Script.md`) and add its link to the README.
 5. Fill in roll number and guide name if the college format requires them.

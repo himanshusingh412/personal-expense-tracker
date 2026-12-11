@@ -1,0 +1,45 @@
+--- T1 consistency: PL/SQL status = SQL view status for all 144 budgets
+2025-01  checked 12  OK  5  WARNING  2  BREACH  5  errors 0  | Uncategorised spend Rs 3,520.30 = 6.7% of spend - review and categorise. 
+2025-02  checked 12  OK  9  WARNING  3  BREACH  0  errors 0
+2025-03  checked 12  OK  5  WARNING  3  BREACH  4  errors 0  | Uncategorised spend Rs 2,220.54 = 5.2% of spend - review and categorise. 
+2025-04  checked 12  OK  8  WARNING  3  BREACH  1  errors 0  | Uncategorised spend Rs 2,248.17 = 6.1% of spend - review and categorise. 
+2025-05  checked 12  OK  7  WARNING  3  BREACH  2  errors 0  | Uncategorised spend Rs 2,430.03 = 5.7% of spend - review and categorise. 
+2025-06  checked 12  OK  6  WARNING  2  BREACH  4  errors 0
+2025-07  checked 12  OK  4  WARNING  3  BREACH  5  errors 0
+2025-08  checked 12  OK  4  WARNING  4  BREACH  4  errors 0
+2025-09  checked 12  OK  5  WARNING  4  BREACH  3  errors 0
+2025-10  checked 12  OK  5  WARNING  5  BREACH  2  errors 0
+2025-11  checked 12  OK  6  WARNING  5  BREACH  1  errors 0  | Uncategorised spend Rs 4,281.81 = 10.7% of spend - review and categorise. 
+2025-12  checked 12  OK  6  WARNING  3  BREACH  3  errors 0  | Uncategorised spend Rs 2,939.32 = 5.6% of spend - review and categorise. 
+TOTAL    warnings 40  breaches 34
+PASS  T1 all budgets agree with v_budget_vs_actual
+--- T2 boundary: exactly 100% used is a WARNING, not a BREACH
+PASS  T2 Rent Mar-2025 at 100% -> WARNING
+PASS  T2b fn_budget_status(100)=WARNING, (100.01)=BREACH, (79.99)=OK
+--- T3 automatic breach: a new expense pushes an OK budget over 100%
+PASS  T3 Travel Nov-25: trigger created a BREACH alert
+--- T4 refund: refunding that expense brings the budget back to OK
+PASS  T4 utilisation 112.5% -> -99.08%, alert cleared
+--- T5 refund rules enforced by the trigger
+PASS  T5a refund beyond the purchase amount is rejected (ORA-20010)
+PASS  T5b refund in a different category is rejected (ORA-20012)
+PASS  T5c refund dated before the purchase is rejected (ORA-20013)
+PASS  T5d refund of an INCOME transaction is rejected (ORA-20011)
+--- T6 month-end boundary: 23:59:59 on 31-Jan is January, 00:00:00 on 1-Feb is February
+PASS  T6a 31-Jan 23:59:59 counted in January (+111)
+PASS  T6b 01-Feb 00:00:00 counted in February (+222)
+--- T7 uncategorised: counted in spend, has no budget, never raises a budget alert
+PASS  T7a uncategorised spend increased by 999
+PASS  T7b no new budget alert created
+PASS  T7c utilisation of a category without budget raises e_no_budget (ORA-20001)
+--- T8 budget change: raising a breached budget clears the breach
+PASS  T8 budget doubled to 2x actual -> status OK and alert removed
+--- T9 invalid input is rejected with a clear error
+PASS  T9a NULL month rejected (ORA-20002)
+PASS  T9b unknown budget id rejected (ORA-20001)
+PASS  T9c month without budgets rejected (ORA-20003)
+--- T10 a deleted transaction is removed from the budget automatically
+PASS  T10 deleting the 111 expense lowers January Food spend by 111
+RESULT: 19 passed, 0 failed
+Clean-up check: 0 test rows left in the database
+PL/SQL procedure successfully completed.

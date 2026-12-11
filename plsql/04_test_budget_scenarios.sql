@@ -1,5 +1,5 @@
 /* =====================================================================================
-   04_test_budget_scenarios.sql  -  Phase 6: automated tests for the budget engine
+   04_test_budget_scenarios.sql  -  PL/SQL budget engine: automated tests for the budget engine
    Run as  : EXPENSE_APP          ./run_sql.sh plsql/04_test_budget_scenarios.sql
 
    Every test inserts its own temporary transactions (IDs starting 'TEST'), checks the

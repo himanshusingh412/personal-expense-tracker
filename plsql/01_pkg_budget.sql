@@ -1,5 +1,5 @@
 /* =====================================================================================
-   01_pkg_budget.sql  -  Phase 6: the PL/SQL budget engine
+   01_pkg_budget.sql  -  PL/SQL budget engine: the PL/SQL budget engine
    Run as  : EXPENSE_APP          ./run_sql.sh plsql/01_pkg_budget.sql
 
    PKG_BUDGET groups all budget logic in one package:

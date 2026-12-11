@@ -10,8 +10,8 @@ __pycache__/
 # Secrets (database passwords) - never commit these
 .env
 
-# Logs
-outputs/logs/*.log
-
 # Power BI temporary/lock files
 ~$*.pbix
+
+# Logs
+reports/logs/

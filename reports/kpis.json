@@ -1,0 +1,124 @@
+{
+  "period": "2025-01-01 to 2025-12-31",
+  "currency": "INR",
+  "transactions": {
+    "EXPENSE": 679,
+    "TRANSFER": 94,
+    "REFUND": 23,
+    "INCOME": 19
+  },
+  "total_income": 892957.38,
+  "gross_expense": 579236.35,
+  "total_refunds": 37467.92,
+  "net_expense": 541768.43,
+  "net_savings": 351188.95,
+  "savings_rate_pct": 39.33,
+  "avg_monthly_net_expense": 45147.37,
+  "avg_daily_net_expense": 1484.3,
+  "highest_spend_month": "January",
+  "highest_spend_month_amount": 52856.88,
+  "lowest_spend_month": "April",
+  "lowest_spend_month_amount": 37128.76,
+  "largest_category": "Rent",
+  "largest_category_share_pct": 33.22,
+  "top_discretionary_category": "Food & Dining",
+  "top_discretionary_amount": 72623.2,
+  "uncategorised_spend": 27806.98,
+  "uncategorised_pct": 5.13,
+  "refund_count": 23,
+  "refund_rate_pct": 6.47,
+  "budget_category_months": 144,
+  "budgets_breached": 34,
+  "budgets_warning": 40,
+  "most_breached_category": "Personal Care",
+  "most_breached_category_months": 8,
+  "credit_card_outstanding": 11812.04,
+  "top_payment_method": "UPI",
+  "top_payment_method_share_pct": 34.43,
+  "monthly": [
+    {
+      "month": "2025-01",
+      "income": 68000.0,
+      "net_expense": 52856.88,
+      "net_savings": 15143.12,
+      "savings_rate_pct": 22.27
+    },
+    {
+      "month": "2025-02",
+      "income": 68000.0,
+      "net_expense": 37484.35,
+      "net_savings": 30515.65,
+      "savings_rate_pct": 44.88
+    },
+    {
+      "month": "2025-03",
+      "income": 68559.14,
+      "net_expense": 42309.78,
+      "net_savings": 26249.36,
+      "savings_rate_pct": 38.29
+    },
+    {
+      "month": "2025-04",
+      "income": 74000.0,
+      "net_expense": 37128.76,
+      "net_savings": 36871.24,
+      "savings_rate_pct": 49.83
+    },
+    {
+      "month": "2025-05",
+      "income": 74000.0,
+      "net_expense": 42751.26,
+      "net_savings": 31248.74,
+      "savings_rate_pct": 42.23
+    },
+    {
+      "month": "2025-06",
+      "income": 80357.92,
+      "net_expense": 47109.9,
+      "net_savings": 33248.02,
+      "savings_rate_pct": 41.37
+    },
+    {
+      "month": "2025-07",
+      "income": 79000.0,
+      "net_expense": 43879.5,
+      "net_savings": 35120.5,
+      "savings_rate_pct": 44.46
+    },
+    {
+      "month": "2025-08",
+      "income": 74000.0,
+      "net_expense": 49653.49,
+      "net_savings": 24346.51,
+      "savings_rate_pct": 32.9
+    },
+    {
+      "month": "2025-09",
+      "income": 74575.84,
+      "net_expense": 45302.31,
+      "net_savings": 29273.53,
+      "savings_rate_pct": 39.25
+    },
+    {
+      "month": "2025-10",
+      "income": 74000.0,
+      "net_expense": 51173.45,
+      "net_savings": 22826.55,
+      "savings_rate_pct": 30.85
+    },
+    {
+      "month": "2025-11",
+      "income": 74000.0,
+      "net_expense": 39841.67,
+      "net_savings": 34158.33,
+      "savings_rate_pct": 46.16
+    },
+    {
+      "month": "2025-12",
+      "income": 84464.48,
+      "net_expense": 52277.08,
+      "net_savings": 32187.4,
+      "savings_rate_pct": 38.11
+    }
+  ]
+}

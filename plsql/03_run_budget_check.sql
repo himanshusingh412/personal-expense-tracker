@@ -1,7 +1,7 @@
 /* =====================================================================================
-   03_run_budget_check.sql  -  Phase 6: run the budget check for every month
+   03_run_budget_check.sql  -  PL/SQL budget engine: run the budget check for every month
    Run as  : EXPENSE_APP          ./run_sql.sh plsql/03_run_budget_check.sql
-   Run it after every data load (sql/02_load.sql). The trigger keeps alerts up to date
+   Run it after every data load (sql/load.sql). The trigger keeps alerts up to date
    for later single changes; this script (re)builds them all.
    ===================================================================================== */
 SET DEFINE OFF

@@ -1,5 +1,5 @@
 /* =====================================================================================
-   02_trg_fact_transaction.sql  -  Phase 6: automatic budget-breach detection
+   02_trg_fact_transaction.sql  -  PL/SQL budget engine: automatic budget-breach detection
    Run as  : EXPENSE_APP          ./run_sql.sh plsql/02_trg_fact_transaction.sql
 
    TRG_FACT_TXN_BUDGET fires whenever transactions are inserted, updated or deleted. It:

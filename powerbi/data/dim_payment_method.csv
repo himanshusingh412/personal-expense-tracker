@@ -1,0 +1,8 @@
+payment_method_id,method_name
+1,Cash
+2,Credit Card
+3,Debit Card
+4,Net Banking
+5,UPI
+6,Unknown
+7,Wallet

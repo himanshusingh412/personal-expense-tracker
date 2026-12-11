@@ -1,0 +1,8 @@
+method_name,txns,amount,pct_of_value
+UPI,372,199458.77,34.4
+Net Banking,12,180000.0,31.1
+Credit Card,151,126264.87,21.8
+Debit Card,49,40795.53,7.0
+Cash,45,15262.41,2.6
+Wallet,40,11203.36,1.9
+Unknown,10,6251.41,1.1

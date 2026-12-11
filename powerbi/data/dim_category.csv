@@ -1,0 +1,19 @@
+category_id,category_name,category_type,is_budgetable
+1,Food & Dining,EXPENSE,Y
+2,Groceries,EXPENSE,Y
+3,Rent,EXPENSE,Y
+4,Utilities,EXPENSE,Y
+5,Transport,EXPENSE,Y
+6,Shopping,EXPENSE,Y
+7,Entertainment,EXPENSE,Y
+8,Health,EXPENSE,Y
+9,Education,EXPENSE,Y
+10,Subscriptions,EXPENSE,Y
+11,Travel,EXPENSE,Y
+12,Personal Care,EXPENSE,Y
+13,Uncategorised,EXPENSE,N
+14,Salary,INCOME,N
+15,Freelance,INCOME,N
+16,Interest,INCOME,N
+17,Other Income,INCOME,N
+18,Account Transfer,TRANSFER,N

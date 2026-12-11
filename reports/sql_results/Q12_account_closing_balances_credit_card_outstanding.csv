@@ -1,0 +1,6 @@
+account_name,account_type,opening_balance,total_in,total_out,closing_balance,card_outstanding
+HDFC Savings,SAVINGS,45000.0,876065.01,601505.39,319559.62,
+SBI Savings,SAVINGS,80000.0,143241.87,70334.73,152907.14,
+ICICI Credit Card,CREDIT_CARD,0.0,116523.05,128335.09,-11812.04,11812.04
+Paytm Wallet,WALLET,500.0,18000.0,11203.36,7296.64,
+Cash,CASH,2000.0,24000.0,15262.41,10737.59,

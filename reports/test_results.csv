@@ -1,0 +1,51 @@
+test_id,group,test_name,result,detail
+T01,DATA,raw rows = clean rows + rejected rows (nothing silently dropped),PASS,852 vs 815 + 37
+T02,DATA,no duplicate txn_id in clean data,PASS,[]
+T03,DATA,"no duplicate (budget_month, category) in budgets",PASS,
+T04,DATA,no missing values in required fields,PASS,{}
+T05,DATA,every amount is > 0,PASS,41.11
+T06,DATA,every date is inside 2025,PASS,
+T07,DATA,txn_type valid and dr_cr matches it,PASS,
+T08,DATA,"budgets: 144 rows, all amounts > 0",PASS,144
+T09,EDGE,every transfer = 1 DR + 1 CR of the same amount,PASS,47 transfers
+T10,EDGE,"linked refunds: original is an EXPENSE of the same category, dated earlier, not over-refunded",PASS,22 linked refunds
+T11,EDGE,orphan refunds are kept and categorised (not dropped),PASS,1 orphan(s)
+T12,EDGE,uncategorised expenses are kept and included in total spend,PASS,"62 rows, Rs 27,806.98"
+T13,EDGE,month-end boundary rows exist and Python puts each in its calendar month,PASS,28 rows at 23:xx on a last day or 00:xx on a 1st
+T14,RECON,Python monthly totals = bank control totals (12 months x 6 metrics),PASS,[]
+T15,ORACLE,fact rows = clean rows and no duplicate keys in Oracle,PASS,"Oracle 815, clean 815"
+T16,ORACLE,every fact row (and budget row) has a matching dimension row,PASS,"{'no_date': 0, 'no_account': 0, 'no_category': 0, 'no_payment': 0, 'budget_no_category': 0}"
+T17,RECON,Python monthly totals = Oracle SQL totals (12 months x 6 metrics),PASS,[]
+T18,RECON,Oracle SQL totals = bank control totals,PASS,
+T19,RECON,Python = Oracle net spend for every category x month,PASS,137/137 match
+T20,RECON,Oracle year totals = reports/kpis.json,PASS,Oracle 892957.38/541768.43
+T21,EDGE,month-end boundary rows land in the same month in Oracle as in Python,PASS,28 rows checked
+T22,EDGE,half-open month filter keeps rows that 'BETWEEN 1st AND LAST_DAY' would lose,PASS,BETWEEN finds 766 of 815 rows (loses 49)
+T23n,ORACLE,constraint rejects negative amount (ORA-02290),PASS,"ORA-02290: check constraint (EXPENSE_APP.CK_FACT_AMOUNT_POS) violated
+Help: https://docs.oracle.com/error-help/db/ora-02290/"
+T23e,ORACLE,constraint rejects expense marked as money in (CR) (ORA-02290),PASS,"ORA-02290: check constraint (EXPENSE_APP.CK_FACT_TYPE_DIRECTION) violated
+Help: https://docs.oracle.com/error-help/db/ora-02290/"
+T23u,ORACLE,constraint rejects unknown category (foreign key) (ORA-02291),PASS,"ORA-02291: integrity constraint (EXPENSE_APP.FK_FACT_CATEGORY) violated - parent key not found
+Help: https://docs.oracle.com/error-help/db/ora-02291/"
+T24,PLSQL,PL/SQL budget alerts = SQL view status for all 144 budgets,PASS,0 mismatches
+T25,PLSQL,breaches flagged by PL/SQL = breaches found by Python,PASS,"PL/SQL {'BREACH': 34, 'WARNING': 40} vs Python 34 breach / 40 warning"
+P1,PLSQL,scenario: all budgets agree with v_budget_vs_actual,PASS,
+P2,PLSQL,scenario: Rent Mar-2025 at 100% -> WARNING,PASS,
+P2b,PLSQL,"scenario: fn_budget_status(100)=WARNING, (100.01)=BREACH, (79.99)=OK",PASS,
+P3,PLSQL,scenario: Travel Nov-25: trigger created a BREACH alert,PASS,
+P4,PLSQL,"scenario: utilisation 112.5% -> -99.08%, alert cleared",PASS,
+P5a,PLSQL,scenario: refund beyond the purchase amount is rejected (ORA-20010),PASS,
+P5b,PLSQL,scenario: refund in a different category is rejected (ORA-20012),PASS,
+P5c,PLSQL,scenario: refund dated before the purchase is rejected (ORA-20013),PASS,
+P5d,PLSQL,scenario: refund of an INCOME transaction is rejected (ORA-20011),PASS,
+P6a,PLSQL,scenario: 31-Jan 23:59:59 counted in January (+111),PASS,
+P6b,PLSQL,scenario: 01-Feb 00:00:00 counted in February (+222),PASS,
+P7a,PLSQL,scenario: uncategorised spend increased by 999,PASS,
+P7b,PLSQL,scenario: no new budget alert created,PASS,
+P7c,PLSQL,scenario: utilisation of a category without budget raises e_no_budget (ORA-20001),PASS,
+P8,PLSQL,scenario: budget doubled to 2x actual -> status OK and alert removed,PASS,
+P9a,PLSQL,scenario: NULL month rejected (ORA-20002),PASS,
+P9b,PLSQL,scenario: unknown budget id rejected (ORA-20001),PASS,
+P9c,PLSQL,scenario: month without budgets rejected (ORA-20003),PASS,
+P10,PLSQL,scenario: deleting the 111 expense lowers January Food spend by 111,PASS,
+T26,PLSQL,scenario tests ran and left no test rows behind,PASS,19 scenarios

@@ -1,0 +1,17 @@
+issue,rule_applied,rows_affected,action,explanation
+Leading/trailing spaces and blank cells,R1 trim spaces; blank -> missing,84,corrected,' UPI' and 'UPI' must be treated as the same value.
+Exact duplicate rows,R2 keep first copy; extra copy -> rejected_records.csv,20,rejected,A row exported twice would count the same money twice.
+Unknown transaction type,R3 only INCOME/EXPENSE/REFUND/TRANSFER allowed,0,rejected,Without a valid type we cannot tell income from expense.
+"Mixed case in txn_type (expense, Expense)",R3 convert to UPPER CASE,52,corrected,Grouping by type needs one spelling per type.
+"Mixed spelling of payment_method (upi, UPI )",R3 map to the canonical name,47,corrected,Payment-method charts need one label per method.
+Dates in DD/MM/YYYY format,R4 parse the second allowed format,65,corrected,Both formats are valid; they are stored as one format.
+"Impossible or unreadable dates (29-Feb-2025, month 13)",R4 reject,4,rejected,A transaction without a real date cannot be placed in a month.
+Dates outside 2025,R5 reject (period is >= 01-Jan-2025 and < 01-Jan-2026),3,rejected,They belong to another reporting year.
+"Thousands separator in amount (1,250.00)",R6 remove the comma,39,corrected,Text with commas cannot be added up.
+Missing amount,R6 reject,5,rejected,We cannot guess how much money moved.
+Zero amount,R6 reject,3,rejected,A zero transaction moves no money and only adds noise.
+Negative amount typed for an expense,R7 store absolute value; sign_corrected = Y,8,corrected,"Direction comes from txn_type, so the sign was a typing error."
+Test entries ('test entry please ignore'),R8 reject,2,rejected,Test rows are not real spending.
+Missing payment method,R9 fill with 'Unknown',10,corrected,"The money still moved, so the row is kept."
+"Merchant spelling variants (SWIGGY, swiggy)",R10 use the most common spelling,53,corrected,Merchant totals need one name per merchant.
+Duplicate budget row,"drop repeated (budget_month, category)",1,rejected,Two budgets for one category-month would make utilisation ambiguous.

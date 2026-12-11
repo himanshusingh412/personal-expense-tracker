@@ -1,0 +1,6 @@
+account_id,account_name,bank_name,account_type,opening_balance,is_active
+1,HDFC Savings,HDFC Bank,SAVINGS,45000.0,Y
+2,SBI Savings,SBI,SAVINGS,80000.0,Y
+3,ICICI Credit Card,ICICI Bank,CREDIT_CARD,0.0,Y
+4,Paytm Wallet,Paytm,WALLET,500.0,Y
+5,Cash,-,CASH,2000.0,Y

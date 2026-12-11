@@ -1,0 +1,19 @@
+query_id,question,rows,file
+Q1,"Monthly income, expense, refunds and savings",12,Q01_monthly_income_expense_refunds_and_savings.csv
+Q2,Month-end boundary: wrong vs right way to filter a month,12,Q02_month_end_boundary_wrong_vs_right_way_to_filter_a_.csv
+Q3,Category share of total net spend,13,Q03_category_share_of_total_net_spend.csv
+Q4,Month-over-month change in net expense,12,Q04_month_over_month_change_in_net_expense.csv
+Q5,Cumulative savings and 3-month moving average of spend,12,Q05_cumulative_savings_and_3_month_moving_average_of_s.csv
+Q6,Top 3 spending categories in each month,36,Q06_top_3_spending_categories_in_each_month.csv
+Q7,Budget vs actual - only the breaches,34,Q07_budget_vs_actual_only_the_breaches.csv
+Q8,Categories over budget in 3 or more months,7,Q08_categories_over_budget_in_3_or_more_months.csv
+Q9,Weekly spend - the 5 most expensive weeks,5,Q09_weekly_spend_the_5_most_expensive_weeks.csv
+Q10,Weekday vs weekend: average discretionary spend per calendar day,2,Q10_weekday_vs_weekend_average_discretionary_spend_per.csv
+Q11,Payment method mix for expenses,7,Q11_payment_method_mix_for_expenses.csv
+Q12,Account closing balances; credit card outstanding,5,Q12_account_closing_balances_credit_card_outstanding.csv
+Q13,Unusually large expenses (> 2x their category average),10,Q13_unusually_large_expenses_2x_their_category_average.csv
+Q14,Refunds matched to their original purchase,23,Q14_refunds_matched_to_their_original_purchase.csv
+Q15,Uncategorised spend per month and its share,12,Q15_uncategorised_spend_per_month_and_its_share.csv
+Q16,Top 10 merchants by net spend (excluding rent),10,Q16_top_10_merchants_by_net_spend_excluding_rent.csv
+Q17,Transfers balance out (each DR has an equal CR) and are excluded from KPIs,1,Q17_transfers_balance_out_each_dr_has_an_equal_cr_and_.csv
+Q18,Transactions near midnight at month boundaries land in the right month,12,Q18_transactions_near_midnight_at_month_boundaries_lan.csv

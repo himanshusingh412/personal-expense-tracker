@@ -14,6 +14,8 @@ Verified with a DAX query: Total Income 892,957.38, Net Expense 541,768.43, Net 
 Savings Rate 39.33%, Breaches 34, Warnings 40, Uncategorised 5.13%, Card Outstanding 11,812.04,
 Refunds 37,467.92, Transactions 815, all equal to `reports/kpis.json`.
 
+**Live web version (public, clickable):** https://himanshusingh412.github.io/personal-expense-tracker/
+
 ![Overview](../powerbi/screenshots/01_Overview.png)
 ![Budget vs Actual](../powerbi/screenshots/02_Budget_vs_Actual.png)
 

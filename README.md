@@ -1,6 +1,8 @@
 # Personal Expense Tracker and Budget Dashboard
 
-**Project 9 - Banking and Finance** | B.Tech CSE (2nd year), ABES Engineering College | Himanshu
+**Project 9 - Banking and Finance** | B.Tech CSE (2nd year), ABES Engineering College
+
+**Himanshu Singh** | Roll No. 2500320100566 | CSE 21, CSE2
 
 Repository: https://github.com/himanshusingh412/personal-expense-tracker
 

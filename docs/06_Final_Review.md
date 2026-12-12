@@ -75,4 +75,4 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 2. Add one dashboard screenshot to the README and to the report (section 5).
 3. Done - repository pushed to https://github.com/himanshusingh412/personal-expense-tracker
 4. Demo video skipped; use `docs/07_Demo_Script.md` for a live demo if asked.
-5. Fill in roll number and guide name if the college format requires them.
+5. Roll number (2500320100566) and section added to the synopsis, SRS, report and README; add the guide's name if required.

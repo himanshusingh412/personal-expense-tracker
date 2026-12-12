@@ -1,5 +1,26 @@
 # Power BI Guide - Model (P12) and Report (P13)
 
+## Built dashboard - Power BI Service (final result)
+
+Built on the Mac in **Power BI Service (web)** with the college account (My workspace):
+
+- **Semantic model** `Expense_Tracker_Model`: loaded with Power Query Online from
+  `powerbi/Expense_Tracker_PowerBI.xlsx` (GitHub raw link, Anonymous). 7 tables, 8 star-schema relationships,
+  and the 23 DAX measures below, added in one TMDL script.
+- **Report** `Expense Tracker Dashboard`: **Overview** (8 KPI cards, category donut, monthly income vs expense line)
+  and **Budget vs Actual** (budget vs budgeted net spend by category, month slicer, OK / WARNING / BREACH table).
+
+Verified with a DAX query: Total Income 892,957.38, Net Expense 541,768.43, Net Savings 351,188.95,
+Savings Rate 39.33%, Breaches 34, Warnings 40, Uncategorised 5.13%, Card Outstanding 11,812.04,
+Refunds 37,467.92, Transactions 815, all equal to `reports/kpis.json`.
+
+![Overview](../powerbi/screenshots/01_Overview.png)
+![Budget vs Actual](../powerbi/screenshots/02_Budget_vs_Actual.png)
+
+The rest of this guide builds the same model in Power BI Desktop (Windows).
+
+---
+
 Builds `powerbi/Expense_Dashboard.pbix` from the verified data. Power BI Desktop runs on Windows
 (a college / home PC, or the Windows 11 VM in UTM on the Mac).
 

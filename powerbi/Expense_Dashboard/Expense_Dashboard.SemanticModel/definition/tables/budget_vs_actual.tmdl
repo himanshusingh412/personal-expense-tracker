@@ -1,0 +1,78 @@
+table budget_vs_actual
+	lineageTag: 67bfbbee-99a2-5d4b-a7f9-8acc1c984a96
+
+	column budget_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ce37af21-71dc-540d-8f3e-452e85ea54ea
+		summarizeBy: none
+		sourceColumn: budget_id
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 58a9041f-de44-5217-a38d-df2499994a35
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year_month
+		dataType: string
+		lineageTag: 5a70b950-a533-584a-8091-c519d35fe5c3
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1c0aff9b-2f0c-56dc-885b-d07dd7c5880b
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column budget_amount
+		dataType: decimal
+		formatString: \₹#,0.00
+		lineageTag: fe3178cd-c3bf-581b-898f-3d0d58e7ded2
+		summarizeBy: none
+		sourceColumn: budget_amount
+
+	column actual_net_spend
+		dataType: decimal
+		formatString: \₹#,0.00
+		lineageTag: ea9ffd7d-4e05-54a0-9a67-4316ba6182aa
+		summarizeBy: none
+		sourceColumn: actual_net_spend
+
+	column variance_amount
+		dataType: decimal
+		formatString: \₹#,0.00
+		lineageTag: 35f7ed3b-33eb-51f3-99f8-de71dfa1393f
+		summarizeBy: none
+		sourceColumn: variance_amount
+
+	column utilisation_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3dc19d47-63a0-50de-b9a7-4fd2f280095d
+		summarizeBy: none
+		sourceColumn: utilisation_pct
+
+	column budget_status
+		dataType: string
+		lineageTag: ebe13071-f812-5d20-8d2d-ea23cce81eda
+		summarizeBy: none
+		sourceColumn: budget_status
+
+	partition budget_vs_actual = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "budget_vs_actual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"budget_id", Int64.Type}, {"date_key", Int64.Type}, {"year_month", type text}, {"category_id", Int64.Type}, {"budget_amount", Currency.Type}, {"actual_net_spend", Currency.Type}, {"variance_amount", Currency.Type}, {"utilisation_pct", type number}, {"budget_status", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

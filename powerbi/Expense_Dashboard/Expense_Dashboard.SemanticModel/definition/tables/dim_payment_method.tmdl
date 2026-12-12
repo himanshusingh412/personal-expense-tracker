@@ -1,0 +1,28 @@
+table dim_payment_method
+	lineageTag: 7d84d142-84c6-5e1a-b832-9f26c0d233b4
+
+	column payment_method_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ef380936-0424-5918-bca0-edfe50535edc
+		summarizeBy: none
+		sourceColumn: payment_method_id
+
+	column method_name
+		dataType: string
+		lineageTag: f42e0ee1-7f88-51e6-bf60-7a2a1f5dcfe8
+		summarizeBy: none
+		sourceColumn: method_name
+
+	partition dim_payment_method = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_payment_method.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"payment_method_id", Int64.Type}, {"method_name", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

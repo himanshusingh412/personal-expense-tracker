@@ -1,0 +1,158 @@
+table dim_date
+	lineageTag: 021fdc02-b6c8-54df-8f78-470aec2dc539
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 63d2ad78-3cce-51f6-8121-2d4eb0d5c058
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: 780f4fea-744c-5723-aa05-877bfe66672b
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a4f319f-39cf-5d0f-9687-aca7054b7d15
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_name
+		dataType: string
+		lineageTag: 5fd38ee4-12e2-52ee-bd78-5a59ae4f535b
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week_num
+
+	column day_short
+		dataType: string
+		lineageTag: da2b47b1-36cc-5fe5-b668-0913f1ad75dc
+		summarizeBy: none
+		sourceColumn: day_short
+		sortByColumn: day_of_week_num
+
+	column day_of_week_num
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: b10b2e47-db17-50c6-b424-de98e50c02b9
+		summarizeBy: none
+		sourceColumn: day_of_week_num
+
+	column is_weekend
+		dataType: string
+		lineageTag: 94ceadb0-cc79-519b-a805-880e876af949
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column iso_week_num
+		dataType: int64
+		formatString: 0
+		lineageTag: e3b2a4ae-3064-5e08-8beb-548e326f4655
+		summarizeBy: none
+		sourceColumn: iso_week_num
+
+	column week_start_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 1e5ef54e-9b03-584f-be61-1d55b067bdc6
+		summarizeBy: none
+		sourceColumn: week_start_date
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5ea99761-5995-5a41-9114-b7681ff5d50d
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: eedd25c9-c231-53c9-841f-9afe78bab419
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+	column month_short
+		dataType: string
+		lineageTag: b828cefe-a08c-5203-88f3-3692a5659a1b
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_num
+
+	column year_month
+		dataType: string
+		lineageTag: 7ae58145-d275-51b9-9552-e220b2fb8916
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month_start_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 6be3949b-80df-5f4d-8cb6-ac31507d02e3
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: e18a890b-386b-58b5-bf9e-f24a2675e72c
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 641a1b0b-48ec-56d2-9a46-e86fc0a02404
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column is_month_end
+		dataType: string
+		lineageTag: 23115aaa-cc37-577a-bbda-52747c384870
+		summarizeBy: none
+		sourceColumn: is_month_end
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 6b961581-29c4-548c-b06e-f31bef4469ba
+
+		level Year
+			lineageTag: 2d21e0de-15c4-5aa3-9f43-39d1eda15f50
+			column: year_num
+
+		level Quarter
+			lineageTag: de9f7524-d4bc-5200-af56-cf5f0d72f5b3
+			column: quarter_num
+
+		level Month
+			lineageTag: a5b45884-e1f8-584a-9634-301d0879bf4a
+			column: month_name
+
+		level Week
+			lineageTag: 008005ba-ef66-5fd8-994e-0e219393b681
+			column: iso_week_num
+
+		level Day
+			lineageTag: e0db7013-1e87-59c0-b42e-d19ee08ed9d1
+			column: full_date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_key", Int64.Type}, {"full_date", type date}, {"day_of_month", Int64.Type}, {"day_name", type text}, {"day_short", type text}, {"day_of_week_num", Int64.Type}, {"is_weekend", type text}, {"iso_week_num", Int64.Type}, {"week_start_date", type date}, {"month_num", Int64.Type}, {"month_name", type text}, {"month_short", type text}, {"year_month", type text}, {"month_start_date", type date}, {"quarter_num", Int64.Type}, {"year_num", Int64.Type}, {"is_month_end", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,71 @@
+table budget_alert
+	lineageTag: 4c5410d5-49c4-524e-90e9-1e1756849269
+
+	column alert_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d601065d-cdc8-5a08-a09a-f085cb4309fd
+		summarizeBy: none
+		sourceColumn: alert_id
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 3c3334b0-b7cb-562d-91df-954569d37123
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1c007c68-cd83-5c21-9e01-8b40298e508c
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column alert_level
+		dataType: string
+		lineageTag: 10652b60-ddfc-5da8-8fd1-522a2aea3b12
+		summarizeBy: none
+		sourceColumn: alert_level
+
+	column utilisation_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: ca07fd9f-4a35-5a08-b0a8-c6e76a103788
+		summarizeBy: none
+		sourceColumn: utilisation_pct
+
+	column budget_amount
+		dataType: decimal
+		formatString: \₹#,0.00
+		lineageTag: 40c55cfb-ef1b-56fc-b92e-178370185ad1
+		summarizeBy: none
+		sourceColumn: budget_amount
+
+	column actual_net_spend
+		dataType: decimal
+		formatString: \₹#,0.00
+		lineageTag: b88f9cb7-7113-55f7-bf96-1cd331230c24
+		summarizeBy: none
+		sourceColumn: actual_net_spend
+
+	column alert_message
+		dataType: string
+		lineageTag: 0dc88a54-e420-58b4-8f12-9dbce8d8ec22
+		summarizeBy: none
+		sourceColumn: alert_message
+
+	partition budget_alert = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "budget_alert.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"alert_id", Int64.Type}, {"date_key", Int64.Type}, {"category_id", Int64.Type}, {"alert_level", type text}, {"utilisation_pct", type number}, {"budget_amount", Currency.Type}, {"actual_net_spend", Currency.Type}, {"alert_message", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

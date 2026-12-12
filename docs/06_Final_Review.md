@@ -15,7 +15,7 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 | 3 | Python data-cleaning script / notebook | Done | `src/02_clean_data.py`, `notebooks/Analysis.ipynb` |
 | 4 | Oracle SQL scripts (DDL, load, queries, views) | Done | `sql/schema.sql`, `sql/load.sql`, `sql/queries.sql`, `sql/views.sql` |
 | 5 | PL/SQL budget checking | Done | `plsql/01_pkg_budget.sql`, `plsql/02_trg_fact_transaction.sql` |
-| 6 | Power BI dashboard (.pbix) | **Pending** | Data, theme and full build guide ready (`powerbi/`, `docs/04_PowerBI_Guide.md`); `.pbix` must be built on Windows |
+| 6 | Power BI dashboard (.pbix) | **Almost done** | Ready-made project `powerbi/Expense_Dashboard/Expense_Dashboard.pbip` (model, 23 measures, 4 pages); open on Windows, refresh, save as .pbix |
 | 7 | Data-quality report | Done | `reports/data_quality_report.md`, `reports/data_quality_log.csv` |
 | 8 | Business insights summary | Done | `reports/eda_insights.md`, report section 6 |
 | 9 | Professional README | Done | `README.md` (add the demo link and dashboard screenshot when available) |
@@ -28,8 +28,8 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 |---|---|---|
 | Monthly totals match the original CSV source | Done | tests T14, T17, T18 (12 months x 6 metrics, tolerance Rs 0.005) |
 | Budget breaches flagged using PL/SQL | Done | 34 breaches, 40 warnings; tests T24, T25 |
-| Category-wise pie chart in dashboard | **Pending** (specified) | Power BI page 1 in the guide |
-| Monthly spending trend line in dashboard | **Pending in Power BI** (done in Python) | chart 01; Power BI page 1 |
+| Category-wise pie chart in dashboard | Built in project, **verify on Windows** | Overview page of the .pbip |
+| Monthly spending trend line in dashboard | Built in project, **verify on Windows** | chart 01; Overview page of the .pbip |
 | Uncategorised expenses handled | Done | tests T12, P7a-P7c |
 | Refund transactions handled | Done | tests T10, T11, P4, P5a-P5d |
 | Month-end boundary dates handled | Done | tests T13, T21, T22, P6a, P6b; query Q2 |
@@ -50,7 +50,7 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 | P10 | Notebook | Done | `notebooks/Analysis.ipynb` (markdown before every code cell, ends with insights) |
 | P11 | Streamlit app | Not applicable | Project uses the Power BI route (brief requires Power BI) |
 | P12 | Power BI model steps + DAX | Done | `docs/04_PowerBI_Guide.md` Part A (23 measures) |
-| P13 | Power BI report layout | Done (design) / **Pending** (.pbix) | `docs/04_PowerBI_Guide.md` Part B |
+| P13 | Power BI report layout | Done (4 pages generated) / save as .pbix on Windows | `src/08_build_powerbi_project.py`, `powerbi/Expense_Dashboard/` |
 | P14 | Excel route | Not applicable | Power BI route chosen |
 | P15 | Tests | Done | `tests/test_pipeline.py`, `reports/test_results.csv` (47 PASS) |
 | P16 | README | Done | `README.md` |
@@ -70,7 +70,7 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 | Reproducible from scratch | Yes - `./run_pipeline.sh` in about 20 seconds, 47 / 47 tests pass |
 
 ## E. To do before submission
-1. Build `powerbi/Expense_Dashboard.pbix` (Windows) using `docs/04_PowerBI_Guide.md`; check the cards
+1. On Windows open `powerbi/Expense_Dashboard/Expense_Dashboard.pbip`, set DataFolder, refresh, save as `.pbix`; check the cards
    against the expected-values table; save screenshots to `powerbi/screenshots/`.
 2. Add one dashboard screenshot to the README and to the report (section 5).
 3. Done - repository pushed to https://github.com/himanshusingh412/personal-expense-tracker

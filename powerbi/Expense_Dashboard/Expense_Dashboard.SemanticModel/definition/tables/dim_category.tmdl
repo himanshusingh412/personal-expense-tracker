@@ -1,0 +1,40 @@
+table dim_category
+	lineageTag: 6d56161a-58f9-5c5e-ae09-f85cdd6594c1
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: dde1b321-600f-5434-be96-7821dffc230a
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column category_name
+		dataType: string
+		lineageTag: 8be790cc-87ad-5ead-8299-67bee81e6250
+		summarizeBy: none
+		sourceColumn: category_name
+
+	column category_type
+		dataType: string
+		lineageTag: 44b6b53e-6f50-5609-8bcc-11def00c7aa7
+		summarizeBy: none
+		sourceColumn: category_type
+
+	column is_budgetable
+		dataType: string
+		lineageTag: a0fc0f75-8a15-5925-a1d5-55e6d1303b71
+		summarizeBy: none
+		sourceColumn: is_budgetable
+
+	partition dim_category = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_category.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"category_id", Int64.Type}, {"category_name", type text}, {"category_type", type text}, {"is_budgetable", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

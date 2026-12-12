@@ -21,6 +21,29 @@ If a card differs, a relationship or filter is wrong - fix it before designing p
 
 ---
 
+## Quick start - ready-made project (recommended)
+
+`src/08_build_powerbi_project.py` generates a complete Power BI Project in
+`powerbi/Expense_Dashboard/`: the 7 tables, data types, 8 relationships, marked date table,
+sort orders, Date Hierarchy, all 23 measures below, and 4 report pages with starter visuals
+(Overview, Spending Breakdown, Budgets & Refunds, Category Detail). Parts A and most of B are done.
+
+1. Copy the whole `powerbi` folder to the Windows PC, e.g. `C:\ExpenseTracker\powerbi`.
+2. Double-click `powerbi\Expense_Dashboard\Expense_Dashboard.pbip` (Power BI Desktop, 2024 or newer).
+   If it asks, allow "Power BI Project (.pbip)" / TMDL in **File -> Options -> Preview features** and reopen.
+3. **Home -> Transform data -> Edit parameters** -> `DataFolder` = full path of `powerbi\data\`
+   ending in a backslash (default `C:\ExpenseTracker\powerbi\data\`) -> OK -> **Apply changes**.
+4. Compare the Overview cards with the expected-values table above.
+5. Finish the polish: View -> Themes -> Browse -> `powerbi/theme.json`; on the pie chart add a Top N = 6
+   filter; on the utilisation matrix add conditional formatting (Part B, page 3); on **Category Detail**
+   drag `dim_category[category_name]` into the Drill-through well.
+6. **File -> Save as -> `powerbi/Expense_Dashboard.pbix`** and export a PDF + screenshots.
+
+If the project does not open (for example on an older Power BI Desktop), build it by hand with Parts A and B
+below - the result is the same.
+
+---
+
 ## Part A - Model (P12)
 
 ### Step 1. Get the data files

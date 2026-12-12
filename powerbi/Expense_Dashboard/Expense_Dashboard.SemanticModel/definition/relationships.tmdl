@@ -1,0 +1,31 @@
+relationship 4d40eca2-7062-5dcb-b31e-24afa4732d7e
+	fromColumn: fact_transaction.date_key
+	toColumn: dim_date.date_key
+
+relationship 773b3252-6494-54d4-b9ea-7ff844af340c
+	fromColumn: fact_transaction.account_id
+	toColumn: dim_account.account_id
+
+relationship 06b51388-7bea-556e-aab9-2c891afc0b99
+	fromColumn: fact_transaction.category_id
+	toColumn: dim_category.category_id
+
+relationship ba1a6216-602d-5f2b-941f-ac9c1f09baf0
+	fromColumn: fact_transaction.payment_method_id
+	toColumn: dim_payment_method.payment_method_id
+
+relationship 5c9b3d96-2712-5746-b30d-7e492b9790dd
+	fromColumn: budget_vs_actual.date_key
+	toColumn: dim_date.date_key
+
+relationship 8b47a601-165f-5848-99ab-d8201bd434d7
+	fromColumn: budget_vs_actual.category_id
+	toColumn: dim_category.category_id
+
+relationship b74788b0-9665-5ebe-81df-f7359231aea0
+	fromColumn: budget_alert.date_key
+	toColumn: dim_date.date_key
+
+relationship 8b06a0fd-58bf-582c-941f-c6dc6eb4484e
+	fromColumn: budget_alert.category_id
+	toColumn: dim_category.category_id

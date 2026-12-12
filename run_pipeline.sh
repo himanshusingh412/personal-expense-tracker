@@ -12,3 +12,4 @@ python src/05_build_notebook.py         # P10 notebooks/Analysis.ipynb
 python src/06_export_powerbi.py         # P12 powerbi/data/*.csv
 python tests/test_pipeline.py           # P15 reports/test_results.csv
 python src/07_build_data_dictionary.py        # P5  docs/Data_Dictionary.xlsx
+python src/08_build_powerbi_project.py         # P12/P13 powerbi/Expense_Dashboard (.pbip)

@@ -1,0 +1,4 @@
+expression DataFolder = "C:\ExpenseTracker\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 1a611eb8-f246-59df-ad42-466425e5557a
+
+	annotation PBI_ResultType = Text

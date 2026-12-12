@@ -1,0 +1,406 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0, \"settings\": {\"useStylableVisualContainerHeader\": true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "Overview",
+      "displayName": "Overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 0,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.month_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_name\"}, \"Name\": \"dim_date.month_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 326,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 326, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_category.category_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_category\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category_name\"}, \"Name\": \"dim_category.category_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 642,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 642, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_account.account_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"dim_account\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"account_name\"}, \"Name\": \"dim_account.account_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 958,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 958, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_payment_method.method_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"dim_payment_method\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"method_name\"}, \"Name\": \"dim_payment_method.method_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 72,
+          "z": 0,
+          "width": 201,
+          "height": 96,
+          "config": "{\"name\": \"ovcard0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 72, \"z\": 0, \"width\": 201, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Total Income\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Total Income\"}, \"Name\": \"fact_transaction.Total Income\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 221,
+          "y": 72,
+          "z": 0,
+          "width": 201,
+          "height": 96,
+          "config": "{\"name\": \"ovcard1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 221, \"y\": 72, \"z\": 0, \"width\": 201, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Net Expense\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 432,
+          "y": 72,
+          "z": 0,
+          "width": 201,
+          "height": 96,
+          "config": "{\"name\": \"ovcard2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 432, \"y\": 72, \"z\": 0, \"width\": 201, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Net Savings\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Savings\"}, \"Name\": \"fact_transaction.Net Savings\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 643,
+          "y": 72,
+          "z": 0,
+          "width": 201,
+          "height": 96,
+          "config": "{\"name\": \"ovcard3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 643, \"y\": 72, \"z\": 0, \"width\": 201, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Savings Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Savings Rate %\"}, \"Name\": \"fact_transaction.Savings Rate %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 854,
+          "y": 72,
+          "z": 0,
+          "width": 201,
+          "height": 96,
+          "config": "{\"name\": \"ovcard4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 854, \"y\": 72, \"z\": 0, \"width\": 201, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Breaches\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Breaches\"}, \"Name\": \"fact_transaction.Breaches\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1065,
+          "y": 72,
+          "z": 0,
+          "width": 201,
+          "height": 96,
+          "config": "{\"name\": \"ovcard5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1065, \"y\": 72, \"z\": 0, \"width\": 201, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Uncategorised %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Uncategorised %\"}, \"Name\": \"fact_transaction.Uncategorised %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 178,
+          "z": 0,
+          "width": 760,
+          "height": 300,
+          "config": "{\"name\": \"ovtrend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 178, \"z\": 0, \"width\": 760, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.month_short\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Total Income\"}, {\"queryRef\": \"fact_transaction.Net Expense\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_short\"}, \"Name\": \"dim_date.month_short\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Total Income\"}, \"Name\": \"fact_transaction.Total Income\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly spending trend - income vs net expense'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 780,
+          "y": 178,
+          "z": 0,
+          "width": 490,
+          "height": 300,
+          "config": "{\"name\": \"ovpie\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 178, \"z\": 0, \"width\": 490, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"pieChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_category.category_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Net Expense\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_category\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category_name\"}, \"Name\": \"dim_category.category_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Net expense by category'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 488,
+          "z": 0,
+          "width": 1260,
+          "height": 222,
+          "config": "{\"name\": \"ovsave\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 488, \"z\": 0, \"width\": 1260, \"height\": 222}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.month_short\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Net Savings\"}], \"Y2\": [{\"queryRef\": \"fact_transaction.Cumulative Savings\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_short\"}, \"Name\": \"dim_date.month_short\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Savings\"}, \"Name\": \"fact_transaction.Net Savings\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Cumulative Savings\"}, \"Name\": \"fact_transaction.Cumulative Savings\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Savings by month and cumulative savings'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "SpendingBreakdown",
+      "displayName": "Spending Breakdown",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 1,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.month_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_name\"}, \"Name\": \"dim_date.month_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 326,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 326, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_category.category_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_category\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category_name\"}, \"Name\": \"dim_category.category_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 642,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 642, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_account.account_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"dim_account\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"account_name\"}, \"Name\": \"dim_account.account_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 958,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 958, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_payment_method.method_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"dim_payment_method\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"method_name\"}, \"Name\": \"dim_payment_method.method_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 72,
+          "z": 0,
+          "width": 760,
+          "height": 330,
+          "config": "{\"name\": \"bdmatrix\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 72, \"z\": 0, \"width\": 760, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"dim_date.year_num\", \"active\": true}, {\"queryRef\": \"dim_date.quarter_num\", \"active\": true}, {\"queryRef\": \"dim_date.month_name\", \"active\": true}, {\"queryRef\": \"dim_date.iso_week_num\", \"active\": true}, {\"queryRef\": \"dim_date.full_date\", \"active\": true}], \"Values\": [{\"queryRef\": \"fact_transaction.Net Expense\"}, {\"queryRef\": \"fact_transaction.Total Income\"}, {\"queryRef\": \"fact_transaction.Transactions\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"year_num\"}, \"Name\": \"dim_date.year_num\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"quarter_num\"}, \"Name\": \"dim_date.quarter_num\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_name\"}, \"Name\": \"dim_date.month_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"iso_week_num\"}, \"Name\": \"dim_date.iso_week_num\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"full_date\"}, \"Name\": \"dim_date.full_date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Total Income\"}, \"Name\": \"fact_transaction.Total Income\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Transactions\"}, \"Name\": \"fact_transaction.Transactions\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Drill down: year > quarter > month > week > day'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 780,
+          "y": 72,
+          "z": 0,
+          "width": 490,
+          "height": 160,
+          "config": "{\"name\": \"bdpay\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 72, \"z\": 0, \"width\": 490, \"height\": 160}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_payment_method.method_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Net Expense\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"dim_payment_method\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"method_name\"}, \"Name\": \"dim_payment_method.method_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'By payment method'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 780,
+          "y": 242,
+          "z": 0,
+          "width": 490,
+          "height": 160,
+          "config": "{\"name\": \"bdacc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 242, \"z\": 0, \"width\": 490, \"height\": 160}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_account.account_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Net Expense\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"dim_account\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"account_name\"}, \"Name\": \"dim_account.account_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'By account'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 412,
+          "z": 0,
+          "width": 620,
+          "height": 298,
+          "config": "{\"name\": \"bdday\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 412, \"z\": 0, \"width\": 620, \"height\": 298}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.day_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Avg Daily Spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"day_name\"}, \"Name\": \"dim_date.day_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Avg Daily Spend\"}, \"Name\": \"fact_transaction.Avg Daily Spend\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average spend per day of week'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 412,
+          "z": 0,
+          "width": 630,
+          "height": 298,
+          "config": "{\"name\": \"bdmerch\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 412, \"z\": 0, \"width\": 630, \"height\": 298}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_transaction.merchant\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Net Expense\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"merchant\"}, \"Name\": \"fact_transaction.merchant\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Spend by merchant'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "BudgetsRefunds",
+      "displayName": "Budgets & Refunds",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 2,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.month_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_name\"}, \"Name\": \"dim_date.month_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 326,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 326, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_category.category_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_category\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category_name\"}, \"Name\": \"dim_category.category_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 642,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 642, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_account.account_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"a\", \"Entity\": \"dim_account\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"a\"}}, \"Property\": \"account_name\"}, \"Name\": \"dim_account.account_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 958,
+          "y": 8,
+          "z": 0,
+          "width": 306,
+          "height": 56,
+          "config": "{\"name\": \"slicer3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 958, \"y\": 8, \"z\": 0, \"width\": 306, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_payment_method.method_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"dim_payment_method\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"method_name\"}, \"Name\": \"dim_payment_method.method_name\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 72,
+          "z": 0,
+          "width": 244,
+          "height": 96,
+          "config": "{\"name\": \"bucard0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 72, \"z\": 0, \"width\": 244, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Breaches\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Breaches\"}, \"Name\": \"fact_transaction.Breaches\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 264,
+          "y": 72,
+          "z": 0,
+          "width": 244,
+          "height": 96,
+          "config": "{\"name\": \"bucard1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 264, \"y\": 72, \"z\": 0, \"width\": 244, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Warnings\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Warnings\"}, \"Name\": \"fact_transaction.Warnings\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 518,
+          "y": 72,
+          "z": 0,
+          "width": 244,
+          "height": 96,
+          "config": "{\"name\": \"bucard2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 518, \"y\": 72, \"z\": 0, \"width\": 244, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Total Refunds\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Total Refunds\"}, \"Name\": \"fact_transaction.Total Refunds\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 772,
+          "y": 72,
+          "z": 0,
+          "width": 244,
+          "height": 96,
+          "config": "{\"name\": \"bucard3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 772, \"y\": 72, \"z\": 0, \"width\": 244, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Refund Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Refund Rate %\"}, \"Name\": \"fact_transaction.Refund Rate %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1026,
+          "y": 72,
+          "z": 0,
+          "width": 244,
+          "height": 96,
+          "config": "{\"name\": \"bucard4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1026, \"y\": 72, \"z\": 0, \"width\": 244, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Card Outstanding\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Card Outstanding\"}, \"Name\": \"fact_transaction.Card Outstanding\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 178,
+          "z": 0,
+          "width": 520,
+          "height": 300,
+          "config": "{\"name\": \"bubva\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 178, \"z\": 0, \"width\": 520, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_category.category_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Budget Amount\"}, {\"queryRef\": \"fact_transaction.Budgeted Net Spend\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_category\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category_name\"}, \"Name\": \"dim_category.category_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Budget Amount\"}, \"Name\": \"fact_transaction.Budget Amount\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Budgeted Net Spend\"}, \"Name\": \"fact_transaction.Budgeted Net Spend\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Budget vs actual by category'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 540,
+          "y": 178,
+          "z": 0,
+          "width": 730,
+          "height": 300,
+          "config": "{\"name\": \"buheat\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 540, \"y\": 178, \"z\": 0, \"width\": 730, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"dim_category.category_name\", \"active\": true}], \"Columns\": [{\"queryRef\": \"dim_date.month_short\"}], \"Values\": [{\"queryRef\": \"fact_transaction.Budget Utilisation %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_category\", \"Type\": 0}, {\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category_name\"}, \"Name\": \"dim_category.category_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_short\"}, \"Name\": \"dim_date.month_short\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Budget Utilisation %\"}, \"Name\": \"fact_transaction.Budget Utilisation %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Budget utilisation % (category x month)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 488,
+          "z": 0,
+          "width": 1260,
+          "height": 222,
+          "config": "{\"name\": \"bualerts\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 488, \"z\": 0, \"width\": 1260, \"height\": 222}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"budget_alert.alert_level\"}, {\"queryRef\": \"dim_category.category_name\"}, {\"queryRef\": \"dim_date.month_name\"}, {\"queryRef\": \"budget_alert.utilisation_pct\"}, {\"queryRef\": \"budget_alert.alert_message\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"al\", \"Entity\": \"budget_alert\", \"Type\": 0}, {\"Name\": \"c\", \"Entity\": \"dim_category\", \"Type\": 0}, {\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"al\"}}, \"Property\": \"alert_level\"}, \"Name\": \"budget_alert.alert_level\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category_name\"}, \"Name\": \"dim_category.category_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_name\"}, \"Name\": \"dim_date.month_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"al\"}}, \"Property\": \"utilisation_pct\"}, \"Name\": \"budget_alert.utilisation_pct\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"al\"}}, \"Property\": \"alert_message\"}, \"Name\": \"budget_alert.alert_message\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Budget alerts created by PL/SQL'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "CategoryDetail",
+      "displayName": "Category Detail",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 3,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 10,
+          "y": 10,
+          "z": 0,
+          "width": 413,
+          "height": 96,
+          "config": "{\"name\": \"dtcard0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 10, \"z\": 0, \"width\": 413, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Net Expense\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 433,
+          "y": 10,
+          "z": 0,
+          "width": 413,
+          "height": 96,
+          "config": "{\"name\": \"dtcard1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 433, \"y\": 10, \"z\": 0, \"width\": 413, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Budget Utilisation %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Budget Utilisation %\"}, \"Name\": \"fact_transaction.Budget Utilisation %\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856,
+          "y": 10,
+          "z": 0,
+          "width": 413,
+          "height": 96,
+          "config": "{\"name\": \"dtcard2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 10, \"z\": 0, \"width\": 413, \"height\": 96}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.Breaches\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Breaches\"}, \"Name\": \"fact_transaction.Breaches\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 116,
+          "z": 0,
+          "width": 1260,
+          "height": 250,
+          "config": "{\"name\": \"dttrend\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 116, \"z\": 0, \"width\": 1260, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.month_short\", \"active\": true}], \"Y\": [{\"queryRef\": \"fact_transaction.Net Expense\"}, {\"queryRef\": \"fact_transaction.Budget Amount\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"month_short\"}, \"Name\": \"dim_date.month_short\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Net Expense\"}, \"Name\": \"fact_transaction.Net Expense\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Budget Amount\"}, \"Name\": \"fact_transaction.Budget Amount\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category: net expense vs budget by month'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 10,
+          "y": 376,
+          "z": 0,
+          "width": 1260,
+          "height": 334,
+          "config": "{\"name\": \"dttable\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 10, \"y\": 376, \"z\": 0, \"width\": 1260, \"height\": 334}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_transaction.txn_datetime\"}, {\"queryRef\": \"fact_transaction.merchant\"}, {\"queryRef\": \"fact_transaction.txn_type\"}, {\"queryRef\": \"fact_transaction.amount\"}, {\"queryRef\": \"dim_payment_method.method_name\"}, {\"queryRef\": \"fact_transaction.category_source\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"p\", \"Entity\": \"dim_payment_method\", \"Type\": 0}, {\"Name\": \"f\", \"Entity\": \"fact_transaction\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"txn_datetime\"}, \"Name\": \"fact_transaction.txn_datetime\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"merchant\"}, \"Name\": \"fact_transaction.merchant\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"txn_type\"}, \"Name\": \"fact_transaction.txn_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"amount\"}, \"Name\": \"fact_transaction.amount\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"p\"}}, \"Property\": \"method_name\"}, \"Name\": \"dim_payment_method.method_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"category_source\"}, \"Name\": \"fact_transaction.category_source\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Transactions'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+table fact_transaction
+	lineageTag: a23c0271-c748-5c02-845d-6fb0b8456636
+
+	measure 'Total Income' = CALCULATE ( SUM ( fact_transaction[amount] ), fact_transaction[txn_type] = "INCOME" )
+		formatString: \₹#,0.00
+		displayFolder: 1 Income & Expense
+		lineageTag: 6dbf9e27-159b-5bf7-b062-ea6346651e40
+
+	measure 'Gross Expense' = CALCULATE ( SUM ( fact_transaction[amount] ), fact_transaction[txn_type] = "EXPENSE" )
+		formatString: \₹#,0.00
+		displayFolder: 1 Income & Expense
+		lineageTag: a738436f-b315-5cd8-b2b7-7b944c9e29b0
+
+	measure 'Total Refunds' = CALCULATE ( SUM ( fact_transaction[amount] ), fact_transaction[txn_type] = "REFUND" )
+		formatString: \₹#,0.00
+		displayFolder: 1 Income & Expense
+		lineageTag: 1205adf3-913a-5798-a509-01fa4e7d5088
+
+	measure 'Net Expense' = SUM ( fact_transaction[net_spend_amount] )
+		formatString: \₹#,0.00
+		displayFolder: 1 Income & Expense
+		lineageTag: d106f69a-d71a-5888-9619-238fb9345e2e
+
+	measure 'Net Savings' = [Total Income] - [Net Expense]
+		formatString: \₹#,0.00
+		displayFolder: 1 Income & Expense
+		lineageTag: 00bf78b3-7960-5715-8bbe-bbc1baa00dc5
+
+	measure 'Savings Rate %' = DIVIDE ( [Net Savings], [Total Income] )
+		formatString: 0.00%
+		displayFolder: 1 Income & Expense
+		lineageTag: 14d134e2-1041-5008-aded-d55c7e337f64
+
+	measure Transactions = COUNTROWS ( fact_transaction )
+		formatString: #,0
+		displayFolder: 2 Trends
+		lineageTag: 9f6cff1c-919c-59c5-9da7-4f2bf64a560f
+
+	measure 'Avg Daily Spend' = DIVIDE ( [Net Expense], COUNTROWS ( dim_date ) )
+		formatString: \₹#,0.00
+		displayFolder: 2 Trends
+		lineageTag: f2c23afa-e4d3-5bd6-a7bf-ade4893dba9c
+
+	measure 'Net Expense Prev Month' = CALCULATE ( [Net Expense], DATEADD ( dim_date[full_date], -1, MONTH ) )
+		formatString: \₹#,0.00
+		displayFolder: 2 Trends
+		lineageTag: 30123e1c-7fdc-51a1-89cb-d153bb986e30
+
+	measure 'MoM Expense Change %' = DIVIDE ( [Net Expense] - [Net Expense Prev Month], [Net Expense Prev Month] )
+		formatString: 0.00%
+		displayFolder: 2 Trends
+		lineageTag: c2dc166e-7953-545b-9b7e-c21dbaa3ee06
+
+	measure 'Cumulative Savings' = CALCULATE ( [Net Savings], DATESYTD ( dim_date[full_date] ) )
+		formatString: \₹#,0.00
+		displayFolder: 2 Trends
+		lineageTag: 68480b6d-9544-515d-871f-f8858796273e
+
+	measure 'Refund Rate %' = DIVIDE ( [Total Refunds], [Gross Expense] )
+		formatString: 0.00%
+		displayFolder: 3 Refunds & Data Quality
+		lineageTag: cc51a6a9-b633-5e29-9ac4-879af6efa1d9
+
+	measure 'Uncategorised Spend' = CALCULATE ( [Net Expense], dim_category[category_name] = "Uncategorised" )
+		formatString: \₹#,0.00
+		displayFolder: 3 Refunds & Data Quality
+		lineageTag: 4f7e46ac-a9e8-5b0e-bb3b-a14aab9d7d22
+
+	measure 'Uncategorised %' = DIVIDE ( [Uncategorised Spend], [Net Expense] )
+		formatString: 0.00%
+		displayFolder: 3 Refunds & Data Quality
+		lineageTag: b2b36cb2-ee03-53ff-96b2-96c3c11de858
+
+	measure 'Budget Amount' = SUM ( budget_vs_actual[budget_amount] )
+		formatString: \₹#,0.00
+		displayFolder: 4 Budget
+		lineageTag: 06501fd0-befa-52f6-a996-46d97ee82506
+
+	measure 'Budgeted Net Spend' = CALCULATE ( [Net Expense], dim_category[is_budgetable] = "Y" )
+		formatString: \₹#,0.00
+		displayFolder: 4 Budget
+		lineageTag: 5188aede-58ab-512d-9bef-2491bcbfa752
+
+	measure 'Budget Utilisation %' = DIVIDE ( [Budgeted Net Spend], [Budget Amount] )
+		formatString: 0.00%
+		displayFolder: 4 Budget
+		lineageTag: d27b3e97-1130-5858-9d22-f1c21ade9126
+
+	measure 'Budget Variance' = [Budget Amount] - [Budgeted Net Spend]
+		formatString: \₹#,0.00
+		displayFolder: 4 Budget
+		lineageTag: c756bb22-c9fc-5059-8d78-9103c8263448
+
+	measure 'Budget Status' = SWITCH ( TRUE (), ISBLANK ( [Budget Amount] ), BLANK (), [Budget Utilisation %] > 1, "BREACH", [Budget Utilisation %] >= 0.8, "WARNING", "OK" )
+		displayFolder: 4 Budget
+		lineageTag: aa59dc82-db88-5d99-ae04-b053fb74c7bf
+
+	measure Breaches = CALCULATE ( COUNTROWS ( budget_vs_actual ), budget_vs_actual[budget_status] = "BREACH" ) + 0
+		formatString: #,0
+		displayFolder: 4 Budget
+		lineageTag: 1c7e3dae-5bf6-5c48-9113-10fba552070c
+
+	measure Warnings = CALCULATE ( COUNTROWS ( budget_vs_actual ), budget_vs_actual[budget_status] = "WARNING" ) + 0
+		formatString: #,0
+		displayFolder: 4 Budget
+		lineageTag: 855bd2b7-1da9-5201-afd6-88883b7c0733
+
+	measure 'Closing Balance' = SUM ( dim_account[opening_balance] ) + SUM ( fact_transaction[balance_effect] )
+		formatString: \₹#,0.00
+		displayFolder: 5 Accounts
+		lineageTag: 902e899f-88e1-5d64-8cf8-455b00847dc2
+
+	measure 'Card Outstanding' = - MIN ( 0, CALCULATE ( [Closing Balance], dim_account[account_type] = "CREDIT_CARD" ) )
+		formatString: \₹#,0.00
+		displayFolder: 5 Accounts
+		lineageTag: 1f3c39f4-ca09-5f0b-ab7e-f62c03a2e347
+
+	column txn_id
+		dataType: string
+		lineageTag: 242d1045-8e2a-5f8c-b9f6-a4ed779bdaf4
+		summarizeBy: none
+		sourceColumn: txn_id
+
+	column txn_datetime
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn:ss
+		lineageTag: 8d5403ab-911f-590c-823a-0b4067bd26c7
+		summarizeBy: none
+		sourceColumn: txn_datetime
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5968dac7-a214-55dd-82f5-ad3332698c18
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column account_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: c6ac7a90-83ce-55c1-9610-43dd4e27b341
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 31327cc5-9bfb-57cd-8d75-75efa0bd3ae5
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column payment_method_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 1f0ecdce-6471-57ac-afc1-492c5c3d9129
+		summarizeBy: none
+		sourceColumn: payment_method_id
+
+	column txn_type
+		dataType: string
+		lineageTag: 44077253-8336-5916-be1a-876141f5bc34
+		summarizeBy: none
+		sourceColumn: txn_type
+
+	column dr_cr
+		dataType: string
+		lineageTag: 8a175544-a52b-524d-a012-d81279520054
+		summarizeBy: none
+		sourceColumn: dr_cr
+
+	column amount
+		dataType: decimal
+		formatString: \₹#,0.00
+		lineageTag: f80c9539-ae50-5951-8e09-f7fbc168343c
+		summarizeBy: sum
+		sourceColumn: amount
+
+	column net_spend_amount
+		dataType: decimal
+		formatString: \₹#,0.00
+		lineageTag: 2ef102c7-4fb1-501c-aa98-9a219a095abf
+		summarizeBy: sum
+		sourceColumn: net_spend_amount
+
+	column balance_effect
+		dataType: decimal
+		formatString: \₹#,0.00
+		lineageTag: 94c56bcb-4198-5ddf-9380-30368272eb6e
+		summarizeBy: sum
+		sourceColumn: balance_effect
+
+	column merchant
+		dataType: string
+		lineageTag: ac637a49-fb7a-59d7-9fdb-92e89c163a47
+		summarizeBy: none
+		sourceColumn: merchant
+
+	column description
+		dataType: string
+		lineageTag: c7f1d75f-64da-5f74-9b3d-452a740672c3
+		summarizeBy: none
+		sourceColumn: description
+
+	column category_source
+		dataType: string
+		lineageTag: 22b28101-40b9-549d-bc8e-b22ab64f4a2b
+		summarizeBy: none
+		sourceColumn: category_source
+
+	column original_txn_id
+		dataType: string
+		lineageTag: 9fb16c32-5e6a-5e5b-91c1-6ce64bf9b92e
+		summarizeBy: none
+		sourceColumn: original_txn_id
+
+	column transfer_ref
+		dataType: string
+		lineageTag: 20d68fd9-af8f-5fae-9c45-24b4c56de4af
+		summarizeBy: none
+		sourceColumn: transfer_ref
+
+	partition fact_transaction = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_transaction.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"txn_id", type text}, {"txn_datetime", type datetime}, {"date_key", Int64.Type}, {"account_id", Int64.Type}, {"category_id", Int64.Type}, {"payment_method_id", Int64.Type}, {"txn_type", type text}, {"dr_cr", type text}, {"amount", Currency.Type}, {"net_spend_amount", Currency.Type}, {"balance_effect", Currency.Type}, {"merchant", type text}, {"description", type text}, {"category_source", type text}, {"original_txn_id", type text}, {"transfer_ref", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

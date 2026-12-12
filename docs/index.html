@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Expense Tracker and Budget Dashboard - Himanshu Singh</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f4f6f9;--surface:#ffffff;--border:#e3e7ee;--text:#191919;--muted:#666666;--grid:#eceff3;
+--income:#257de0;--expense:#f47230;--bar:#257de0;--budget:#84b9f3;--actual:#1b64be;--faded:#c9d3e0;
+--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;--chip:#eef3fb;--chipOn:#1b64be;}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111214;--surface:#191919;--border:#2c2f34;--text:#efefef;--muted:#9c9c9c;--grid:#2a2d31;
+--income:#338ced;--expense:#e76624;--bar:#338ced;--budget:#1757ac;--actual:#84b9f3;--faded:#3a4352;--chip:#22262c;--chipOn:#338ced;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{padding:20px 24px 8px;max-width:1280px;margin:0 auto}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:13px}
+.sub a{color:var(--income)}
+main{max-width:1280px;margin:0 auto;padding:8px 24px 32px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.filters .lbl{font-weight:600;margin-right:4px}
+.chip{border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--chipOn);border-color:var(--chipOn);color:#fff}
+.chip:focus-visible{outline:2px solid var(--income);outline-offset:2px}
+.spacer{flex:1}
+#catTag{font-size:13px;color:var(--muted)}
+#catTag b{color:var(--text)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.kpi .k{color:var(--muted);font-size:12.5px}
+.kpi .v{font-size:24px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .h{color:var(--muted);font-size:11.5px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;min-width:0}
+.card h2{font-size:15px;margin:0}
+.card .note{color:var(--muted);font-size:12px;margin:2px 0 8px}
+.cw{position:relative;height:340px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px}
+tr.total td{font-weight:650;border-top:2px solid var(--border)}
+.st{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.neg{color:var(--crit)}
+footer{color:var(--muted);font-size:12px;max-width:1280px;margin:0 auto;padding:0 24px 28px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>Personal Expense Tracker and Budget Dashboard</h1>
+<div class="sub">Himanshu Singh &middot; Roll No. 2500320100566 &middot; CSE 21, CSE2 &middot; ABES Engineering College &middot; Project 9 (Banking and Finance) &middot;
+<a href="https://github.com/himanshusingh412/personal-expense-tracker">GitHub repository</a></div>
+</header>
+<main>
+<div class="filters" role="group" aria-label="Filters">
+<span class="lbl">Months</span><span id="months"></span>
+<span class="spacer"></span>
+<span id="catTag"></span>
+<button class="chip" id="reset">Reset filters</button>
+</div>
+<section class="kpis" id="kpis" aria-label="Key figures"></section>
+<div class="grid2">
+<div class="card"><h2>Net spend by category</h2><div class="note">Click a bar to filter the whole page by that category; click it again to clear.</div><div class="cw"><canvas id="cCat" aria-label="Net spend by category bar chart"></canvas></div></div>
+<div class="card"><h2>Monthly income vs net expense</h2><div class="note">Full year. Click a month to filter by it (hold Shift to add months).</div><div class="cw"><canvas id="cTrend" aria-label="Monthly income and net expense line chart"></canvas></div></div>
+</div>
+<div class="grid2">
+<div class="card"><h2>Budget vs actual net spend</h2><div class="note">Budgeted categories, totals for the selected months.</div><div class="cw"><canvas id="cBud" aria-label="Budget versus actual bar chart"></canvas></div></div>
+<div class="card"><h2>Budget status</h2><div class="note">Utilisation over the selected months: OK below 80%, WARNING 80 to 100%, BREACH above 100%. "Months breached" counts single months.</div><div style="overflow:auto;max-height:340px"><table id="tStatus"></table></div></div>
+</div>
+<div class="grid2">
+<div class="card"><h2>Account balances</h2><div class="note">Closing balance at the end of the last selected month.</div><table id="tAcc"></table></div>
+<div class="card"><h2>Expense value by payment method</h2><div class="note">Gross expenses before refunds, selected months.</div><table id="tPm"></table></div>
+</div>
+</main>
+<footer>Data: synthetic transactions for 1 January to 31 December 2025 (INR), cleaned in Python, stored in Oracle and checked against PL/SQL.
+The same figures appear in the Power BI report built for this project (see the <a href="https://github.com/himanshusingh412/personal-expense-tracker/blob/main/powerbi/Expense_Tracker_Dashboard.pdf">Power BI PDF</a>). With no filters: income &#8377;892,957.38, net expense &#8377;541,768.43, 34 breaches, 40 warnings.</footer>
+<script>
+const D = {"cats":[{"id":1,"n":"Food & Dining","t":"EXPENSE","b":"Y"},{"id":2,"n":"Groceries","t":"EXPENSE","b":"Y"},{"id":3,"n":"Rent","t":"EXPENSE","b":"Y"},{"id":4,"n":"Utilities","t":"EXPENSE","b":"Y"},{"id":5,"n":"Transport","t":"EXPENSE","b":"Y"},{"id":6,"n":"Shopping","t":"EXPENSE","b":"Y"},{"id":7,"n":"Entertainment","t":"EXPENSE","b":"Y"},{"id":8,"n":"Health","t":"EXPENSE","b":"Y"},{"id":9,"n":"Education","t":"EXPENSE","b":"Y"},{"id":10,"n":"Subscriptions","t":"EXPENSE","b":"Y"},{"id":11,"n":"Travel","t":"EXPENSE","b":"Y"},{"id":12,"n":"Personal Care","t":"EXPENSE","b":"Y"},{"id":13,"n":"Uncategorised","t":"EXPENSE","b":"N"},{"id":14,"n":"Salary","t":"INCOME","b":"N"},{"id":15,"n":"Freelance","t":"INCOME","b":"N"},{"id":16,"n":"Interest","t":"INCOME","b":"N"},{"id":17,"n":"Other Income","t":"INCOME","b":"N"},{"id":18,"n":"Account Transfer","t":"TRANSFER","b":"N"}],"spend":[[7818.41,8233.89,15000.0,2704.06,1276.56,2771.52,2289.76,2725.52,1143.72,897.0,0.0,4476.14,3520.3,0.0,0.0,0.0,0.0,0.0],[4341.64,3435.23,15000.0,2321.41,2194.46,5708.04,437.77,507.75,0.0,897.0,0.0,766.93,1874.12,0.0,0.0,0.0,0.0,0.0],[7037.19,5927.1,15000.0,2916.45,1049.53,325.81,444.42,3118.12,1348.88,897.0,0.0,2024.74,2220.54,0.0,0.0,0.0,0.0,0.0],[4581.99,4674.79,15000.0,2543.67,1820.08,191.2,0.0,1146.38,562.73,897.0,0.0,3462.75,2248.17,0.0,0.0,0.0,0.0,0.0],[4766.44,1303.89,15000.0,4112.34,2522.06,9341.52,446.35,1310.58,0.0,897.0,0.0,621.05,2430.03,0.0,0.0,0.0,0.0,0.0],[8495.6,4009.12,15000.0,4363.49,2594.56,3376.53,2275.13,0.0,0.0,897.0,0.0,4499.08,1599.39,0.0,0.0,0.0,0.0,0.0],[5981.78,8342.85,15000.0,3840.61,4630.33,-1299.0,623.58,1512.85,0.0,897.0,0.0,2158.53,2190.97,0.0,0.0,0.0,0.0,0.0],[7333.57,4698.24,15000.0,3411.34,2583.91,6827.96,921.33,1079.24,2008.44,897.0,0.0,3439.14,1453.32,0.0,0.0,0.0,0.0,0.0],[5606.56,5604.5,15000.0,2405.31,2424.18,8535.83,1239.98,2329.27,0.0,897.0,0.0,0.0,1259.68,0.0,0.0,0.0,0.0,0.0],[4171.25,5208.83,15000.0,2998.38,3051.13,6187.4,1949.8,988.4,2703.91,897.0,6228.02,0.0,1789.33,0.0,0.0,0.0,0.0,0.0],[3852.38,4633.3,15000.0,2905.38,1232.46,6232.25,1407.64,727.56,1043.71,897.0,-3963.22,1591.4,4281.81,0.0,0.0,0.0,0.0,0.0],[8636.39,4681.22,15000.0,2330.45,2384.75,2150.67,2656.0,0.0,0.0,897.0,9261.98,1339.3,2939.32,0.0,0.0,0.0,0.0,0.0]],"income":[68000.0,68000.0,68559.14,74000.0,74000.0,80357.92,79000.0,74000.0,74575.84,74000.0,74000.0,84464.48],"gross":[[7818.41,8233.89,15000.0,2704.06,1276.56,6183.72,2289.76,2725.52,1143.72,897.0,0.0,4476.14,3520.3,0.0,0.0,0.0,0.0,0.0],[4341.64,3435.23,15000.0,2321.41,2194.46,5708.04,437.77,507.75,0.0,897.0,0.0,766.93,1874.12,0.0,0.0,0.0,0.0,0.0],[7037.19,5927.1,15000.0,2916.45,1049.53,3575.9,444.42,3118.12,1348.88,897.0,0.0,2024.74,2220.54,0.0,0.0,0.0,0.0,0.0],[4581.99,4674.79,15000.0,2543.67,1820.08,3070.36,0.0,1146.38,562.73,897.0,0.0,3462.75,2248.17,0.0,0.0,0.0,0.0,0.0],[5531.51,1303.89,15000.0,4112.34,2522.06,9341.52,446.35,1310.58,0.0,897.0,10243.09,621.05,2430.03,0.0,0.0,0.0,0.0,0.0],[8495.6,4009.12,15000.0,4363.49,2594.56,3376.53,2275.13,0.0,0.0,897.0,0.0,4499.08,1599.39,0.0,0.0,0.0,0.0,0.0],[5981.78,8342.85,15000.0,3840.61,4630.33,4677.89,623.58,1512.85,0.0,897.0,0.0,2158.53,2190.97,0.0,0.0,0.0,0.0,0.0],[7516.99,4698.24,15000.0,3411.34,2583.91,6827.96,921.33,1079.24,2008.44,897.0,0.0,3439.14,1453.32,0.0,0.0,0.0,0.0,0.0],[5606.56,5604.5,15000.0,2405.31,2424.18,8535.83,1239.98,2329.27,0.0,897.0,0.0,0.0,1259.68,0.0,0.0,0.0,0.0,0.0],[4171.25,5208.83,15000.0,2998.38,3051.13,7554.9,1949.8,988.4,2703.91,897.0,6228.02,0.0,1789.33,0.0,0.0,0.0,0.0,0.0],[4780.08,4633.3,15000.0,2905.38,1232.46,6232.25,1407.64,727.56,1043.71,897.0,0.0,1591.4,4281.81,0.0,0.0,0.0,0.0,0.0],[9270.56,4681.22,15000.0,2330.45,2384.75,3392.71,2656.0,0.0,0.0,897.0,11885.35,1339.3,2939.32,0.0,0.0,0.0,0.0,0.0]],"refund":[[0.0,0.0,0.0,0.0,0.0,3412.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,3250.09,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,2879.16,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[765.07,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10243.09,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,5976.89,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[183.42,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,1367.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[927.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3963.22,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[634.17,0.0,0.0,0.0,0.0,1242.04,0.0,0.0,0.0,0.0,2623.37,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"count":[80,51,62,60,61,72,79,67,68,67,66,82],"budget":[[[7000.0,7818.41,"BREACH"],[5500.0,8233.89,"BREACH"],[15000.0,15000.0,"WARNING"],[3500.0,2704.06,"OK"],[3500.0,1276.56,"OK"],[6000.0,2771.52,"OK"],[1500.0,2289.76,"BREACH"],[1500.0,2725.52,"BREACH"],[2000.0,1143.72,"OK"],[1000.0,897.0,"WARNING"],[4000.0,0.0,"OK"],[1200.0,4476.14,"BREACH"],null,null,null,null,null,null],[[7000.0,4341.64,"OK"],[5500.0,3435.23,"OK"],[15000.0,15000.0,"WARNING"],[3500.0,2321.41,"OK"],[3500.0,2194.46,"OK"],[6000.0,5708.04,"WARNING"],[1500.0,437.77,"OK"],[1500.0,507.75,"OK"],[2000.0,0.0,"OK"],[1000.0,897.0,"WARNING"],[4000.0,0.0,"OK"],[1200.0,766.93,"OK"],null,null,null,null,null,null],[[7000.0,7037.19,"BREACH"],[5500.0,5927.1,"BREACH"],[15000.0,15000.0,"WARNING"],[3500.0,2916.45,"WARNING"],[3500.0,1049.53,"OK"],[6000.0,325.81,"OK"],[1500.0,444.42,"OK"],[1500.0,3118.12,"BREACH"],[2000.0,1348.88,"OK"],[1000.0,897.0,"WARNING"],[4000.0,0.0,"OK"],[1200.0,2024.74,"BREACH"],null,null,null,null,null,null],[[7000.0,4581.99,"OK"],[5500.0,4674.79,"WARNING"],[15000.0,15000.0,"WARNING"],[3500.0,2543.67,"OK"],[3500.0,1820.08,"OK"],[6000.0,191.2,"OK"],[1500.0,0.0,"OK"],[1500.0,1146.38,"OK"],[2000.0,562.73,"OK"],[1000.0,897.0,"WARNING"],[4000.0,0.0,"OK"],[1200.0,3462.75,"BREACH"],null,null,null,null,null,null],[[7000.0,4766.44,"OK"],[5500.0,1303.89,"OK"],[15000.0,15000.0,"WARNING"],[3500.0,4112.34,"BREACH"],[3500.0,2522.06,"OK"],[6000.0,9341.52,"BREACH"],[1500.0,446.35,"OK"],[1500.0,1310.58,"WARNING"],[2000.0,0.0,"OK"],[1000.0,897.0,"WARNING"],[12000.0,0.0,"OK"],[1200.0,621.05,"OK"],null,null,null,null,null,null],[[7000.0,8495.6,"BREACH"],[5500.0,4009.12,"OK"],[15000.0,15000.0,"WARNING"],[3500.0,4363.49,"BREACH"],[3500.0,2594.56,"OK"],[6000.0,3376.53,"OK"],[1500.0,2275.13,"BREACH"],[1500.0,0.0,"OK"],[2000.0,0.0,"OK"],[1000.0,897.0,"WARNING"],[4000.0,0.0,"OK"],[1200.0,4499.08,"BREACH"],null,null,null,null,null,null],[[7000.0,5981.78,"WARNING"],[5500.0,8342.85,"BREACH"],[15000.0,15000.0,"WARNING"],[3500.0,3840.61,"BREACH"],[3500.0,4630.33,"BREACH"],[6000.0,-1299.0,"OK"],[1500.0,623.58,"OK"],[1500.0,1512.85,"BREACH"],[2000.0,0.0,"OK"],[1000.0,897.0,"WARNING"],[4000.0,0.0,"OK"],[1200.0,2158.53,"BREACH"],null,null,null,null,null,null],[[7000.0,7333.57,"BREACH"],[5500.0,4698.24,"WARNING"],[15000.0,15000.0,"WARNING"],[3500.0,3411.34,"WARNING"],[3500.0,2583.91,"OK"],[6000.0,6827.96,"BREACH"],[1500.0,921.33,"OK"],[1500.0,1079.24,"OK"],[2000.0,2008.44,"BREACH"],[1000.0,897.0,"WARNING"],[4000.0,0.0,"OK"],[1200.0,3439.14,"BREACH"],null,null,null,null,null,null],[[7000.0,5606.56,"WARNING"],[5500.0,5604.5,"BREACH"],[15000.0,15000.0,"WARNING"],[3500.0,2405.31,"OK"],[3500.0,2424.18,"OK"],[6000.0,8535.83,"BREACH"],[1500.0,1239.98,"WARNING"],[1500.0,2329.27,"BREACH"],[2000.0,0.0,"OK"],[1000.0,897.0,"WARNING"],[4000.0,0.0,"OK"],[1200.0,0.0,"OK"],null,null,null,null,null,null],[[7000.0,4171.25,"OK"],[5500.0,5208.83,"WARNING"],[15000.0,15000.0,"WARNING"],[3500.0,2998.38,"WARNING"],[3500.0,3051.13,"WARNING"],[9000.0,6187.4,"OK"],[1500.0,1949.8,"BREACH"],[1500.0,988.4,"OK"],[2000.0,2703.91,"BREACH"],[1000.0,897.0,"WARNING"],[12000.0,6228.02,"OK"],[1200.0,0.0,"OK"],null,null,null,null,null,null],[[7000.0,3852.38,"OK"],[5500.0,4633.3,"WARNING"],[15000.0,15000.0,"WARNING"],[3500.0,2905.38,"WARNING"],[3500.0,1232.46,"OK"],[9000.0,6232.25,"OK"],[1500.0,1407.64,"WARNING"],[1500.0,727.56,"OK"],[2000.0,1043.71,"OK"],[1000.0,897.0,"WARNING"],[4000.0,-3963.22,"OK"],[1200.0,1591.4,"BREACH"],null,null,null,null,null,null],[[7000.0,8636.39,"BREACH"],[5500.0,4681.22,"WARNING"],[15000.0,15000.0,"WARNING"],[3500.0,2330.45,"OK"],[3500.0,2384.75,"OK"],[6000.0,2150.67,"OK"],[1500.0,2656.0,"BREACH"],[1500.0,0.0,"OK"],[2000.0,0.0,"OK"],[1000.0,897.0,"WARNING"],[12000.0,9261.98,"OK"],[1200.0,1339.3,"BREACH"],null,null,null,null,null,null]],"accts":[{"n":"HDFC Savings","t":"SAVINGS","o":45000.0,"d":[13965.19,23925.0,16127.44,35097.87,25357.07,21330.04,21254.16,27422.43,18529.28,31276.58,18224.13,22050.43]},{"n":"SBI Savings","t":"SAVINGS","o":80000.0,"d":[6248.86,5667.55,4616.97,4647.49,8617.67,10913.38,7635.62,3063.47,6776.87,-8045.1,6233.57,16530.79]},{"n":"ICICI Credit Card","t":"CREDIT_CARD","o":0.0,"d":[-5091.13,-499.02,3546.37,-3762.21,-4327.27,-95.99,6059.26,-8663.76,1105.04,-1600.42,8879.64,-7362.55]},{"n":"Paytm Wallet","t":"WALLET","o":500.0,"d":[838.2,642.36,842.94,524.3,1291.86,-576.1,35.81,892.56,934.6,169.51,826.56,374.04]},{"n":"Cash","t":"CASH","o":2000.0,"d":[-818.0,779.76,1115.64,363.79,309.41,1676.69,135.65,1631.81,1927.74,1025.98,-5.57,594.69]}],"pm":[{"n":"Cash","d":[2818.0,1220.24,884.36,1636.21,1690.59,323.31,1864.35,368.19,72.26,974.02,2005.57,1405.31]},{"n":"Credit Card","d":[5091.13,5590.15,5293.87,7380.62,21141.42,8592.82,9726.3,13017.17,11728.71,14696.63,7978.92,16027.13]},{"n":"Debit Card","d":[9798.48,3283.8,3897.22,2424.93,4808.57,571.28,2360.31,4479.72,1045.46,4138.12,1743.04,2244.6]},{"n":"Net Banking","d":[15000.0,15000.0,15000.0,15000.0,15000.0,15000.0,15000.0,15000.0,15000.0,15000.0,15000.0,15000.0]},{"n":"UPI","d":[22899.67,11221.29,18206.23,12590.46,10910.7,18110.96,19441.24,15670.1,16353.54,16401.69,16679.23,20973.66]},{"n":"Unknown","d":[0.0,311.23,1621.13,0.0,0.0,2435.43,0.0,694.29,536.94,0.0,652.39,0.0]},{"n":"Wallet","d":[661.8,857.64,657.06,975.7,208.14,2076.1,1464.19,607.44,565.4,1330.49,673.44,1125.96]}]};
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const inr=v=>(v<0?'−':'')+'₹'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const inrK=v=>'₹'+(Math.abs(v)>=1000?(v/1000).toLocaleString('en-US',{maximumFractionDigits:1})+'K':v.toFixed(0));
+const pct=v=>isFinite(v)?v.toFixed(2)+'%':'—';
+let sel=new Set([...Array(12).keys()]); let cat=null;
+const ci=id=>D.cats.findIndex(c=>c.id===id);
+const UNC=D.cats.findIndex(c=>c.n==='Uncategorised');
+const months=()=>[...sel].sort((a,b)=>a-b);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function status(u){return u>100?'BREACH':u>=80?'WARNING':'OK'}
+function stHtml(s){const c=s==='BREACH'?'var(--crit)':s==='WARNING'?'var(--warn)':'var(--good)';const i=s==='BREACH'?'▲':s==='WARNING'?'●':'✓';
+ return `<span class="st"><span aria-hidden="true" style="color:${c}">${i}</span>${s}</span>`}
+// month chips
+const mEl=document.getElementById('months');
+const allBtn=document.createElement('button');allBtn.className='chip';allBtn.textContent='All';allBtn.onclick=()=>{sel=new Set([...Array(12).keys()]);render()};mEl.appendChild(allBtn);
+MN.forEach((m,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=m;b.dataset.m=i;b.setAttribute('aria-pressed','false');
+ b.onclick=e=>{toggleMonth(i,e.shiftKey||e.metaKey||e.ctrlKey)};mEl.appendChild(b)});
+function toggleMonth(i,add){ if(sel.size===12&&!add){sel=new Set([i])} else if(add||sel.size<12){ if(sel.has(i)){sel.delete(i); if(!sel.size) sel=new Set([...Array(12).keys()])} else sel.add(i)} render()}
+document.getElementById('reset').onclick=()=>{sel=new Set([...Array(12).keys()]);cat=null;render()};
+Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
+let cCat,cTrend,cBud;
+function charts(){
+ Chart.defaults.color=css('--muted'); Chart.defaults.borderColor=css('--grid');
+ cCat=new Chart(document.getElementById('cCat'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderRadius:4,barPercentage:.75}]},
+  options:{indexAxis:'y',maintainAspectRatio:false,animation:{duration:250},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+inr(c.raw)}}},
+  scales:{x:{ticks:{callback:v=>inrK(v)},grid:{color:css('--grid')}},y:{grid:{display:false},ticks:{color:css('--text')}}},
+  onClick:(e,els)=>{if(!els.length)return;const n=cCat.data.labels[els[0].index];const id=D.cats.find(c=>c.n===n).id;cat=cat===id?null:id;render()},
+  onHover:(e,els)=>{e.native.target.style.cursor=els.length?'pointer':'default'}}});
+ cTrend=new Chart(document.getElementById('cTrend'),{type:'line',data:{labels:MN,datasets:[
+   {label:'Total income',data:[],borderColor:css('--income'),backgroundColor:css('--income'),borderWidth:2,tension:.3,pointRadius:4},
+   {label:'Net expense',data:[],borderColor:css('--expense'),backgroundColor:css('--expense'),borderWidth:2,tension:.3,pointRadius:4}]},
+  options:{maintainAspectRatio:false,animation:{duration:250},interaction:{mode:'index',intersect:false},
+  plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{title:t=>FULL[t[0].dataIndex]+' 2025',label:c=>' '+c.dataset.label+': '+inr(c.raw)}}},
+  scales:{y:{beginAtZero:true,ticks:{callback:v=>inrK(v)},grid:{color:css('--grid')}},x:{grid:{display:false}}},
+  onClick:(e,els)=>{const p=cTrend.getElementsAtEventForMode(e,'index',{intersect:false},false);if(p.length)toggleMonth(p[0].index,e.native.shiftKey||e.native.metaKey||e.native.ctrlKey)},
+  onHover:(e)=>{e.native.target.style.cursor='pointer'}}});
+ cBud=new Chart(document.getElementById('cBud'),{type:'bar',data:{labels:[],datasets:[
+   {label:'Budget',data:[],backgroundColor:css('--budget'),borderRadius:4,barPercentage:.8,categoryPercentage:.75},
+   {label:'Actual net spend',data:[],backgroundColor:css('--actual'),borderRadius:4,barPercentage:.8,categoryPercentage:.75}]},
+  options:{indexAxis:'y',maintainAspectRatio:false,animation:{duration:250},plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+inr(c.raw)}}},
+  scales:{x:{ticks:{callback:v=>inrK(v)},grid:{color:css('--grid')}},y:{grid:{display:false},ticks:{color:css('--text')}}}}});
+}
+function render(){
+ const M=months(); const C=cat===null?null:ci(cat);
+ document.querySelectorAll('#months .chip').forEach(b=>{const on=b.dataset.m===undefined?sel.size===12:(sel.size<12&&sel.has(+b.dataset.m));b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ document.getElementById('catTag').innerHTML=C===null?'':`Category: <b>${D.cats[C].n}</b>`;
+ const label=sel.size===12?'Jan to Dec 2025':M.map(i=>MN[i]).join(', ');
+ // KPIs
+ const income=sum(M.map(m=>D.income[m]));
+ const spendCat=i=>sum(M.map(m=>D.spend[m][i]));
+ const net=C===null?sum(D.cats.map((_,i)=>spendCat(i))):spendCat(C);
+ const allNet=sum(D.cats.map((_,i)=>spendCat(i)));
+ const savings=income-allNet;
+ let br=0,wa=0; M.forEach(m=>D.budget[m].forEach((b,i)=>{if(!b||(C!==null&&i!==C))return;if(b[2]==='BREACH')br++;else if(b[2]==='WARNING')wa++;}));
+ const last=M[M.length-1]; const card=D.accts.find(a=>a.t==='CREDIT_CARD'); const cb=card.o+sum(card.d.slice(0,last+1));
+ const K=[['Total income',inr(income),label],
+  [C===null?'Net expense':'Net expense – '+D.cats[C].n,inr(net),'Expenses minus refunds'],
+  ['Net savings',inr(savings),'All categories'],
+  ['Savings rate',pct(savings/income*100),'Net savings / income'],
+  ['Budget breaches',br,'Category-months over 100%'],
+  ['Budget warnings',wa,'Category-months at 80–100%'],
+  ['Uncategorised share',pct(spendCat(UNC)/allNet*100),'Of net expense'],
+  ['Card outstanding',inr(Math.max(0,-cb)),'End of '+FULL[last]]];
+ document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="h">${k[2]}</div></div>`).join('');
+ // category bars
+ const rows=D.cats.map((c,i)=>[c.n,spendCat(i),c.id]).filter(r=>r[1]>0.005).sort((a,b)=>b[1]-a[1]);
+ cCat.data.labels=rows.map(r=>r[0]); cCat.data.datasets[0].data=rows.map(r=>+r[1].toFixed(2));
+ cCat.data.datasets[0].backgroundColor=rows.map(r=>cat===null||r[2]===cat?css('--bar'):css('--faded')); cCat.update();
+ // trend
+ cTrend.data.datasets[0].data=D.income;
+ cTrend.data.datasets[1].data=D.spend.map(r=>+(C===null?sum(r):r[C]).toFixed(2));
+ cTrend.data.datasets[1].label=C===null?'Net expense':'Net expense – '+D.cats[C].n;
+ const pr=MN.map((_,i)=>sel.size===12||sel.has(i)?4:2); cTrend.data.datasets.forEach(d=>{d.pointRadius=pr;d.pointHoverRadius=6}); cTrend.update();
+ // budgets
+ const bud=D.cats.map((c,i)=>{if(C!==null&&i!==C)return null;let b=0,a=0,n=0,any=false;M.forEach(m=>{const v=D.budget[m][i];if(v){any=true;b+=v[0];a+=v[1];if(v[2]==='BREACH')n++}});return any?[c.n,b,a,n]:null}).filter(Boolean).sort((x,y)=>y[1]-x[1]);
+ cBud.data.labels=bud.map(r=>r[0]); cBud.data.datasets[0].data=bud.map(r=>+r[1].toFixed(2)); cBud.data.datasets[1].data=bud.map(r=>+r[2].toFixed(2)); cBud.update();
+ const tb=sum(bud.map(r=>r[1])),ta=sum(bud.map(r=>r[2]));
+ document.getElementById('tStatus').innerHTML='<tr><th>Category</th><th>Budget</th><th>Actual</th><th>Utilisation</th><th>Status</th><th>Months breached</th></tr>'+
+  bud.map(r=>{const u=r[2]/r[1]*100;return `<tr><td>${r[0]}</td><td>${inr(r[1])}</td><td>${inr(r[2])}</td><td>${pct(u)}</td><td>${stHtml(status(u))}</td><td>${r[3]}</td></tr>`}).join('')+
+  (bud.length>1?`<tr class="total"><td>Total</td><td>${inr(tb)}</td><td>${inr(ta)}</td><td>${pct(ta/tb*100)}</td><td>${stHtml(status(ta/tb*100))}</td><td>${sum(bud.map(r=>r[3]))}</td></tr>`:'');
+ // accounts
+ document.getElementById('tAcc').innerHTML='<tr><th>Account</th><th>Opening</th><th>Change</th><th>Closing</th></tr>'+
+  D.accts.map(a=>{const ch=sum(a.d.slice(0,last+1));const cl=a.o+ch;return `<tr><td>${a.n}</td><td>${inr(a.o)}</td><td>${inr(ch)}</td><td class="${cl<0?'neg':''}">${inr(cl)}</td></tr>`}).join('');
+ const pm=D.pm.map(p=>[p.n,sum(M.map(m=>p.d[m]))]).filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]); const pt=sum(pm.map(p=>p[1]));
+ document.getElementById('tPm').innerHTML='<tr><th>Payment method</th><th>Expense value</th><th>Share</th></tr>'+pm.map(p=>`<tr><td>${p[0]}</td><td>${inr(p[1])}</td><td>${pct(p[1]/pt*100)}</td></tr>`).join('')+
+  `<tr class="total"><td>Total</td><td>${inr(pt)}</td><td>100.00%</td></tr>`;
+}
+charts(); render();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{[cCat,cTrend,cBud].forEach(c=>c.destroy());charts();render()});
+</script>
+</body>
+</html>

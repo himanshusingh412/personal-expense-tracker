@@ -133,6 +133,8 @@ author's machine, every number in this README comes from the generated reports, 
 checked by the automated tests rather than taken on trust.
 
 ## Power BI dashboard (built in Power BI Service)
+**Live interactive dashboard (click to filter by month and category): https://himanshusingh412.github.io/personal-expense-tracker/**
+
 Built on the Mac in Power BI web (college account, My workspace): report **Expense Tracker Dashboard** on the
 semantic model **Expense_Tracker_Model**, loaded from `powerbi/Expense_Tracker_PowerBI.xlsx` (7 tables,
 8 star-schema relationships, 23 DAX measures). Every card was checked against the Python/Oracle results.

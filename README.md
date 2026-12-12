@@ -132,6 +132,19 @@ draft the code, SQL, PL/SQL and documentation, and explain each step. Every scri
 author's machine, every number in this README comes from the generated reports, and correctness is
 checked by the automated tests rather than taken on trust.
 
+## Power BI dashboard (built in Power BI Service)
+Built on the Mac in Power BI web (college account, My workspace): report **Expense Tracker Dashboard** on the
+semantic model **Expense_Tracker_Model**, loaded from `powerbi/Expense_Tracker_PowerBI.xlsx` (7 tables,
+8 star-schema relationships, 23 DAX measures). Every card was checked against the Python/Oracle results.
+
+| Page | What it shows |
+|---|---|
+| Overview | KPI cards (Income ₹892.96K, Net Expense ₹541.77K, Savings ₹351.19K, Savings Rate 39.33%, Breaches 34, Warnings 40, Uncategorised 5.13%, Card Outstanding ₹11.81K), spend-by-category donut, monthly income vs expense trend |
+| Budget vs Actual | Budget vs budgeted net spend by category, month slicer, utilisation and status table (OK / WARNING / BREACH) |
+
+![Overview](powerbi/screenshots/01_Overview.png)
+![Budget vs Actual](powerbi/screenshots/02_Budget_vs_Actual.png)
+
 ## Demo
 No demo video is included. To present the project live, follow `docs/07_Demo_Script.md` (about 6 minutes).
 

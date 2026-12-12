@@ -91,6 +91,7 @@ personal-expense-tracker/
 ├── powerbi/                  Expense_Dashboard/ (.pbip project), data/ (star-schema CSVs), theme.json
 └── docs/
     ├── 01_Synopsis.docx      P2   02_SRS.docx  P3   03_Report.docx  P17
+    ├── pdf/                  PDF copies of the synopsis, SRS and report
     ├── 04_PowerBI_Guide.md   P12/P13 model steps, 23 DAX measures, 3-page layout
     ├── 05_Viva_Prep.md       P18  06_Final_Review.md  P20   07_Demo_Script.md
     ├── Data_Dictionary.xlsx  P5   SETUP.md
@@ -130,4 +131,6 @@ author's machine, every number in this README comes from the generated reports, 
 checked by the automated tests rather than taken on trust.
 
 ## Demo
-Demo video: *link to be added after recording* (script: `docs/07_Demo_Script.md`).
+No demo video is included. To present the project live, follow `docs/07_Demo_Script.md` (about 6 minutes).
+
+Submission PDFs: `docs/pdf/01_Synopsis.pdf`, `docs/pdf/02_SRS.pdf`, `docs/pdf/03_Report.pdf`.

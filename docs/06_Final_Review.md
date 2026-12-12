@@ -20,7 +20,7 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 | 8 | Business insights summary | Done | `reports/eda_insights.md`, report section 6 |
 | 9 | Professional README | Done | `README.md` (add the demo link and dashboard screenshot when available) |
 | 10 | GitHub repository | Done | https://github.com/himanshusingh412/personal-expense-tracker (public, branch main) |
-| 11 | Project demonstration video | **Pending** | Script ready: `docs/07_Demo_Script.md` |
+| 11 | Project demonstration video | Skipped (student's choice) | Live-demo script: `docs/07_Demo_Script.md` |
 
 ## B. Acceptance criteria
 
@@ -54,7 +54,7 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
 | P14 | Excel route | Not applicable | Power BI route chosen |
 | P15 | Tests | Done | `tests/test_pipeline.py`, `reports/test_results.csv` (47 PASS) |
 | P16 | README | Done | `README.md` |
-| P17 | Report | Done | `docs/03_Report.docx` |
+| P17 | Report | Done | `docs/03_Report.docx` (+ `docs/pdf/03_Report.pdf`) |
 | P18 | Explain and viva | Done | `docs/05_Viva_Prep.md` (20 questions) |
 | P19 | Debug | Not needed | No open errors |
 | P20 | Final review | Done | this file |
@@ -74,5 +74,5 @@ Legend: **Done** = present and verified, **Pending** = must be done by the stude
    against the expected-values table; save screenshots to `powerbi/screenshots/`.
 2. Add one dashboard screenshot to the README and to the report (section 5).
 3. Done - repository pushed to https://github.com/himanshusingh412/personal-expense-tracker
-4. Record the demo video (`docs/07_Demo_Script.md`) and add its link to the README.
+4. Demo video skipped; use `docs/07_Demo_Script.md` for a live demo if asked.
 5. Fill in roll number and guide name if the college format requires them.

@@ -142,6 +142,8 @@ semantic model **Expense_Tracker_Model**, loaded from `powerbi/Expense_Tracker_P
 | Overview | KPI cards (Income ₹892.96K, Net Expense ₹541.77K, Savings ₹351.19K, Savings Rate 39.33%, Breaches 34, Warnings 40, Uncategorised 5.13%, Card Outstanding ₹11.81K), spend-by-category donut, monthly income vs expense trend |
 | Budget vs Actual | Budget vs budgeted net spend by category, month slicer, utilisation and status table (OK / WARNING / BREACH) |
 
+Both pages as one PDF: [powerbi/Expense_Tracker_Dashboard.pdf](powerbi/Expense_Tracker_Dashboard.pdf). The live report is in a private college Power BI workspace (public web publishing is disabled by the college admin), so the screenshots and PDF are the public view.
+
 ![Overview](powerbi/screenshots/01_Overview.png)
 ![Budget vs Actual](powerbi/screenshots/02_Budget_vs_Actual.png)
 
